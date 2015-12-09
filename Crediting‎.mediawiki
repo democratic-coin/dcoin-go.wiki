@@ -1,0 +1,24 @@
+Dcoin – the world’s first decentralized cryptocurrency, which has functions for making loan contracts and execute them automatically.
+
+== Credit creation  ==
+During [[Transactions#new_credit|the credit creation]] the amount, the creditor’s ID and the percentage must be pointed. After the funds are received on the borrower’s amount, mentioned percentage transfers to the creditor. The creditor will get the percentage till the mentioned amount is done. Only creditor can delete the credit.
+
+== Credit selling ==
+If you have the credit with a high liquidity, for example if the borrower - is user_id 1(the Dcoin founder) and you don’t want to wait for a credit repayment, then you can [[Transactions#change_creditor|sell it]] with a discount to someone who is ready to wait for it. For that in the Dcoin there is a function to change the creditor’s user_id.
+
+== Funds for the credit repayment ==
+In the Dcoin there is an opportunity to determine which [[Transactions#change_credit_part|part]] of the incoming funds will be used for the credit repayment. This part expresses in the percents and it can vary from 0 to 100%. If it’s 0, then all the funds will be used for a credit repayment. This percentage may be augmented only if there’s no unpaid credits.
+
+== Credit deletion ==
+Borrower can’t delete the credit, only [[Transactions#del_credit|creditor can]]. This function may be used, for example, to restructure the credit.
+
+== Direct contribution to the credit ==
+In addition to the automatic debiting in the Dcoin there’s an opportunity to contribute to the credit by the [[Transactions#repayment_credit|manual mode]].
+
+== Credit line ==
+Each credit has a parameter, which specifies the part of borrower’s income will be used for the credit repayment. For example if the borrower create 100 credits, each of which has 1 % indicated, then all of the borrower’s incomes will be evenly distributed between 100 creditors. But if the borrower create 101st credit, then it goes beyond 100%, it means that 101st creditor won’t get any contributions till the first hundred of credits is repaid. Credit line may include an unlimited number of the creditors. The ordered sequence of the line is determined by sequence of a credit creation: the sooner the credit was created the closer the creditor to the top of the line. 
+
+==Credit history==
+The information about the credit of some user can be found by searching the user ID in the
+column: "Information" - "Statistics" - "About"
+
