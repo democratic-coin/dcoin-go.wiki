@@ -156,7 +156,7 @@
 |-
 | 75 || DVND || Vietnamese Dong
 |-
-| 1 || [[DWOC]] || World Currency
+| 1 || [[DWOC-ru]] || World Currency
 |-
 | 76 || DYER || Yemeni Rial
 |}
