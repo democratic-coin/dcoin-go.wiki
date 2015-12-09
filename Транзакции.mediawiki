@@ -1,0 +1,369 @@
+Пример структуры транзакции [[Транзакции#new_promised_amount|new_promised_amount]]
+{| class="wikitable"
+|-
+! Поле !! Описание !! Размер
+|-
+| TYPE || Тип транзакции || 1 байт
+|-
+| TIME || Время транзакции || 4 байта
+|-
+| USER_ID || ID пользователя, который создал транзакцию || 5 байт
+|-
+| CURRENCY_ID || ID [[валюты]] || 1-3 байта
+|-
+| AMOUNT || Размер обещанной суммы || 1-12 байт
+|-
+| VIDEO_TYPE || youtube,vimeo,youku,null || 4-7 байт
+|-
+| VIDEO_URL_ID || ID с видео-хостинга || 5-32 байта
+|-
+| PAYMENT_SYSTEMS_IDS || ID платежных систем || 1-24 байта
+|-
+| SIGN || От 1 до 3-х [http://ru.wikipedia.org/wiki/RSA#.D0.A6.D0.B8.D1.84.D1.80.D0.BE.D0.B2.D0.B0.D1.8F_.D0.BF.D0.BE.D0.B4.D0.BF.D0.B8.D1.81.D1.8C подписей] (TYPE,TIME,USER_ID,CURRENCY_ID,AMOUNT,VIDEO_TYPE,VIDEO_URL_ID,PAYMENT_SYSTEMS_IDS) от пользователя USER_ID ||  от 128 до 4096 байт
+|}
+
+Далее разобраны транзакции по типам. У каждой транзакции есть заголовок (TYPE,TIME,USER_ID) и подпись - SIGN 
+
+== votes_promised_amount== 
+Голос от майнера. За или против того, чтобы другой майнер добавил обещанную сумму
+*promised_amount_id<br>
+*result<br>
+*comment<br>
+
+== votes_node_new_miner== 
+Голос нода за майнера. Нод качает к себе фото майнера. Если хэши сходятся, то ставит 1. Если файл слишком большой или хэши не сходятся, то ставит 0.
+*vote_id<br>
+*result<br>
+
+== votes_miner== 
+Майнер голосует за то, чтобы претендент мог стать или не стать майнером
+*vote_id<br>
+*result<br>
+*comment<br>
+
+== new_user ==
+Майнер регистрирует нового пользователя
+*public_key
+
+== new_miner ==
+Пользователь отправляет свои данные, чтобы стать майнером
+*race
+*country 
+*latitude
+*longitude
+*host
+*face_coords
+*profile_coords 
+*face_hash
+*profile_hash 
+*video_type 
+*video_url_id
+*node_public_key
+
+== new_promised_amount ==
+Новая обещанная сумма
+*currency_id
+*amount
+*video_type
+*video_url_id
+*payment_systems_ids
+
+== change_promised_amount == 
+Изменение обещанной суммы
+*promised_amount_id
+*amount
+
+== new_forex_order == 
+Новый ордер на обмен внутренней валюты, например, DUSD на DRUB. Не нужно путать с [[Транзакции#cash_request_out|cash_request_out]]
+*sell_currency_id
+*sell_rate
+*amount
+*buy_currency_id
+*commission
+
+== del_forex_order == 
+Удаление ордера. Комиссия, взятая при создании ордера, которую получил нод-генератор блока, не возвращается
+*order_id
+
+== new_max_other_currencies == 
+Генерируется тем же нодом, который генерирует блок.
+Новые значения максимального кол-ва валют, с которым можно майнить конкретную валюту.
+*new_max_other_currencies
+
+== change_geolocation == 
+Смена местоположения майнера
+*latitude
+*longitude
+*country
+
+== del_promised_amount == 
+Удаление обещанной суммы
+*promised_amount_id
+== send_dc == 
+Отправка монет другому пользователю или майнеру
+*to_user_id
+*currency_id
+*amount
+*commission
+*comment
+
+== cash_request_out == 
+Отправка запроса на обмен DC на наличные
+*to_user_id
+*amount
+*comment
+*currency_id
+*hash_code
+
+== cash_request_in == 
+Ответ на запрос cash_request_out
+*cash_request_id
+*code
+
+== votes_complex == 
+Голосование по параметрам каждой валюты и за размер реферальных %
+*json_data
+
+== change_primary_key == 
+Смена праймари ключа
+*bin_public_keys
+
+== change_node_key == 
+Смена ключа нода. Может быть подписано как майнерским праймари ключом, так и нодовским ключом.
+*new_node_public_key
+
+== for_repaid_fix == 
+Если юзер имеет статус for_repaid, и в это время произойдет уменьшение max_promised_amount до значения менее чем сумма promised_amount со статусами mining и repaid данного юзера, то будет невозможно послать запрос cash_request_out к данному юзеру по этой валюте, а это значит - статус аккаунта for_repaid будет невозможно снять.
+
+== admin_1block == 
+Самый первый блок
+*data
+== admin_ban_miners == 
+Админ переводит [[майнер|майнеров]] в [[Анонимный пользователь|пользователи]]. Доступно, только если на данных майнернов были [[Транзакции#abuses|жалобы]]. Лимит - не более 1000 человек за сутки.
+*users_ids
+
+== admin_variables == 
+Переменные
+*variables
+== admin_spots == 
+Данные, которые используются для поиска клонов
+*example_spots
+*segments
+*tolerances
+*compatibility
+== admin_unban_miners == 
+Переводит разжалованных майнеров обратно в майнеры
+*users_ids
+
+== admin_message == 
+Короткое сообщение, которое показывается в интерфейсе
+*message
+*currency_list
+== abuses == 
+Жалобы на майнеров
+*abuses
+== new_holidays ==
+Майнер решил уйти на каникулы. В это время ему не могут приходить запросы на его обещанные суммы, но и DC не растут. 
+*start_time
+*end_time
+== actualization_promised_amounts == 
+Актуализация обещанной суммы. Нужно для того, чтобы майнер, который не удовлетворил входящий запрос, мог актуализировать обещанные суммы, чтобы они стали учитываться в общесистемной статистике
+
+== mining == 
+Перевод намайненных DC на кошелек
+*promised_amount_id
+*amount
+
+== new_miner_update == 
+Обновляем номер блока photo_block_id и кол-во майнеров photo_max_miner_id, чтобы получить новый набор майнеров, которые должны сохранить фото у себя
+== new_max_promised_amounts == 
+Новые максимальные значения для обещанных сумм
+*new_max_promised_amounts
+== new_pct == 
+Новые проценты для майнеров и пользователей
+*new_pct
+== admin_add_currency == 
+Новая валюта
+*currency_name
+*currency_full_name
+*max_promised_amount
+*max_other_currencies
+== admin_new_version == 
+Заливка новой версии софта
+*soft_type
+*version
+*file
+*format
+== admin_new_version_alert == 
+Оповещение о том, что залита новая версия софта и нужно обновиться
+*soft_type
+*version
+== message_to_admin == 
+Сообщение админу от пользователя
+*encrypted_message
+== admin_answer == 
+Сообщение от админа пользователю
+*to_user_id
+*encrypted_message
+== admin_blog == 
+Большое по объему сообщение от админа
+*lng
+*title
+*message
+== change_host == 
+Смена хоста майнером
+*host
+== change_commission == 
+Комиссия, которую майнер берет с переводов и с создания форекс-ордеров
+*commission
+== new_reduction ==
+Сокращение кол-ва DC указанной валюты
+*currency_id
+*pct
+*reduction_type
+== new_cf_project ==
+Новый краудфадинг-проект
+*currency_id
+*amount
+*end_time
+*latitude
+*longitude
+*category_id
+*project_currency_name
+
+== cf_project_data ==
+Изменение или добавление описания для проекта
+*project_id
+*lang_id
+*blurb_img
+*head_img
+*description_img
+*picture
+*video_type
+*video_url_id
+*news_img
+*links
+*hide
+
+== del_cf_funding ==
+Отмена финансирования проекта
+*funding_id
+
+== del_cf_project ==
+Удаление проекта
+*project_id
+
+== cf_comment ==
+Коммент к проекту. Могут писать только бэкеры или автор проекта
+*project_id
+*lang_id
+*comment
+
+== cf_send_dc ==
+Отправка монет в краудфандинг-проект
+*project_id
+*amount
+*commission
+*comment
+
+== cf_project_change_category ==
+Изменение категории для проекта
+*project_id
+*category_id
+
+== user_avatar ==
+Изменение ника и аватарки у юзера. В основном нужно для краудфандинга
+*name
+*avatar
+
+== new_credit ==
+Заемщик создает кредит в пользу to_user_id, по которому кредитору будет отчисляться pct процентов от всех поступлений в currency_id на счет данного пользователя
+*to_user_id
+*amount
+*currency_id
+*pct
+
+== change_creditor ==
+Кредитор передает кредит другому пользователю
+*to_user_id
+*credit_id
+
+== del_credit ==
+Кредитор удаляет кредит
+*credit_id
+
+== repayment_credit ==
+Ручной платеже по кредиту
+*credit_id
+*amount
+
+== change_credit_part ==
+Изменение % от поступающих средств, которые не будут использованы для погашения кредитов. Если уже есть кредиты, то можно только уменьшать
+*pct
+
+== new_admin ==
+Более 50% майнеров выбрали нового админа
+*admin_user_id
+
+== admin_change_primary_key ==
+По истечении 30 дней после поступления запроса о восстановлении утерянного ключа, админ может изменить ключ юзера
+*for_user_id
+*public_key
+
+== change_key_active ==
+Юзер разрешает или отменяет разрешение на смену своего ключа админом
+*secret
+
+== change_key_close ==
+Юзер отменяет запрос на смену ключа
+
+== change_key_request ==
+Юзер отправляет с другого акка запрос на получение доступа к акку, ключ к которому он потерял
+*to_user_id
+
+== change_arbitrator_conditions ==
+Юзер решил стать арбитром или же действующий арбитр меняет комиссии
+*conditions
+*url
+
+== change_seller_hold_back ==
+Продавец меняет % и кол-во дней для новых сделок
+*arbitration_days_refund
+*hold_back_pct
+
+== change_arbitrator_list ==
+Покупатель или продавец указал список арбитров, кому доверяет
+*arbitration_trust_list
+
+== money_back_request ==
+Покупатель хочет манибэк
+*order_id
+*arbitrator0_enc_text
+*arbitrator1_enc_text
+*arbitrator2_enc_text
+*arbitrator3_enc_text
+*arbitrator4_enc_text
+*seller_enc_text
+
+== money_back ==
+Магазин добровольно делает манибэк или же арбитр делает манибек
+*order_id
+*amount
+
+== change_money_back_time ==
+Арбитр увеличивает время манибэка, чтобы успеть разобраться в ситуации
+*order_id
+*add_time
+
+== change_ca ==
+Юзер меняет url центров сертификации, где хранятся его приватные ключи
+*ca1
+*ca2 
+*ca3
+
+
+== См. также ==
+* [[Блок]]
+* [[Block chain]]
+* [[Майнер, генерирующий блок]]
+
