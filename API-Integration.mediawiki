@@ -1,0 +1,35 @@
+There are 2 ways to setup payment processing. Select the one that’s more convenient for you.
+
+==Personal Node==
+Main advantage of this option is that you will have full control over the entire process of payment processing.
+#Install [[Setup|Dcoin source]] on your server
+#Go to “My Account” -> “Arbitration” -> “I’m a Seller”
+#Select shop_callback_url, shop_secret_key
+#If you did not upgrade your account to miner’s, enter your unencoded private key into my_keys table
+
+==Third Party Pool==
+This option is best for those, who cannot or doesn’t want to maintain a personal node.
+#Select the [[pool|pool]]
+#Register at the pool
+#If you don't want pool admin to have your private key and, therefore, access to all your funds, you shall upgrade your account. In this case, only the node-key will be stored at the pool, which is used to decode payment notes. If you don’t want to upgrade your account, simply send your private key to the pool admin.
+#Go to "My Account" -> "Arbitration" -> "I’m a Seller"
+#Select shop_callback_url, shop_secret_key
+
+==Callback Script Setup==
+Following data will be transferred to shop_callback_url by POST method:<br>
+amount – payment amount<br>
+currency - Currency. For example, USD<br>
+order_id - Order ID, specified by user at the time of transfer<br>
+message - Note to translation <br>
+user_id - Sender user_id sender <br>
+block_id - Block ID, in which the transaction with transfer was sealed<br>
+tx_id - Transaction ID <br>
+sign - hash sha256 from amount:currency:order_id:block_id:tx_id:shop_secret_key<br>
+Data will only be transferred after passing 5 blocks (value can be modified in cron/shop.php script). 5 blocks take about 10 minutes.
+
+==On Your Website==
+Buyer shall make a payment to your account number and specified order_id in the payment note, which provides for payment identification. For example, “#125-5369”. “#” symbol is mandatory.
+
+==Modules for Billing Panels==
+[https://github.com/c-darwin/integration github]
+
