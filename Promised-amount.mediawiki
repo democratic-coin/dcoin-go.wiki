@@ -1,0 +1,29 @@
+'''Promised amount''' means the amount of cash the [[miner]] promises to exchange for the similar amount of Dcoin coins of the same currency. To add the promised amount miner needs to send a [[Transactions#new_promised_amount|new_promised_amount]]. transaction to the DC-network. As soon as this transaction enters the DC-network, other miners that have similar currency in their [[Description for tables#promised_amount|promised amounts]] shall decide by [[Transactions#votes_promised_amount|voting]] if this miner can add such promised amount. <br>
+
+When adding a new promised amount it is necessary to make a video, on which you say any phrase in a language of the currency that you’re adding. Any language is acceptable for USD and EURO. Purpose of such video is to show other miners that will be verifying you that you can speak the national language of the currency that you wish to add. Video shall be specified in the new_promised_amount transaction. 
+
+==Promised Amount Sum== 
+Miner has right to change the promised amount at any time. To do so one needs to send a [[Transactions#change_promised_amount|change_promised_amount]] transaction to the DC-network. If the promised amount was already requested, i.e. if a [[Transactions#cash_request_out|cash_request_out]] transaction is already in a block, it is impossible to change the promised amount.
+
+==Coins with the Promised Amounts==
+As soon as the promised amount is approved, coins are accrued to it. The higher is the promised amount and the longer the miner has it open, [[mining|the more coins he/she receives]]. If a promised amount is [[Transactions#cash_request_out|requested]] by another miner and such request is [[Transactions#cash_request_in|satisfied]], in this case such promised amount is granted a “completed” status, while coins for it continue to grow. But if such a request is not satisfied, the growth stops.
+
+==Deletion of the Promised Amount==
+If a promised amount was not [[Transactions#cash_request_out|requested]] by other miners, it can be deleted. Upon deletion, all Dcoins that were not added to the wallet are automatically transferred there. 
+
+== Request for the Promised Amount ==
+[[Transactions#cash_request_out|request]]  to exchange the specified promised amount or 1/5th of it for the similar amount of Dcoins may come at any time. Such a request may come from any miner that has a necessary amount of Dcoins in his wallet. After such amount of cash is transferred, miner shall give you a code, which shall be specified in a [[Transactions# ash_request_in|cash_request_in]] transaction. After such cash_request_in is added to the block chain, you will receive the amount of Dcoins specified in the cash_request_out. [[Dcoin_FAQ # What happens if I accidentally miss an incoming request to the DC exchange for cash?|What happens, if you fail to enter the code within 48 hours]].
+
+== Maximum Requested Amount==
+Maximum requested amount is determined by voting separately for each currency. 
+
+== Location ==
+If you wish to receive DC from promised amounts, you need to specifiy a location on a map, where it would be convenient for you to meet another miner to give him the cash. Miners that shall [[Transactions#votes_promised_amount|vote]] for your promised amount will verify if such a location is a residential area.
+
+== Payment Systems == 
+In case personal meeting is inconvenient for you, you may additionally specify several payment systems that you wish to use to transfer the promised amount. By doing so, any miner may request your promised amount to be given to him/her in cash at the place you marked on a map.
+
+
+==See also==
+* [[Dcoin_FAQ#What_happens_if_I_miss_an_incoming_request_to_exchange_DC_for_cash.3F | What happens if I miss an incoming request to exchange DC for cash?]]
+* [[Dcoin_FAQ#Who_and_how_determines_the_speed_of_DC_emission.3F | Who and how determines the speed of DC emission?]]
