@@ -1,294 +1,294 @@
 В Dcoin есть переменные, которые хранятся в таблице [[Описание таблиц#variables|variables]]. Их может менять [[Админ]] при помощи транзакции [[Транзакции#admin_variables|admin_variables]]
 
-===alert_error_time===
+==alert_error_time==
 Если у пользователя время отличается от ntp_time более чем на alert_error_time секунд, то выводится уведомление в интерфейсе<br>
 Текущее значение: 5 
 
-===error_time===
+==error_time==
 Допустимая погрешность во времени генерации блока<br>
 Текущее значение: 10 
 
-===promised_amount_points===
+==promised_amount_points==
 Сколько баллов дается за голос за обещанную сумму<br>
 Текущее значение: 5
 
-===promised_amount_votes_0===
+==promised_amount_votes_0==
 Сколько нужно набрать отрицательных голосов, чтобы новая обещанная сумма была отклонена<br>
 Текущее значение: 10 
 
-===promised_amount_votes_1===
+==promised_amount_votes_1==
 Сколько нужно набрать положительных голосов, чтобы новая обещанная сумма была одобрена<br>
 Текущее значение: 10 
 
-===promised_amount_votes_period===
+==promised_amount_votes_period==
 В течение какого периода длится голосование за новую обещанную сумму. Раньше этого времени голосование закончиться не может. Исключение - если в системе менее 1000 майнеров, тогда админ имеет право решающего голоса, после которого голосование заканчивается<br>
 Текущее значение: 86400
 
-===holidays_max===
+==holidays_max==
 Максимальная продолжительность [[Каникулы|каникул]]<br>
 Текущее значение: 31536000 
 
-===limit_abuses===
+==limit_abuses==
 На сколько майнеров можно отправить [[Жалобы на майнеров|жалобы]]<br>
 Текущее значение: 100 
 
-===limit_abuses_period===
+==limit_abuses_period==
 Период для limit_abuses<br>
 Текущее значение: 86400 
 
-===limit_promised_amount===
+==limit_promised_amount==
 Лимит для транзакций [[Транзакции#change_promised_amount|change_promised_amount]], [[Транзакции#new_promised_amount|new_promised_amount]], [[Транзакции#del_promised_amount|del_promised_amount]] <br>
 Текущее значение: 10 
 
-===limit_promised_amount_period===
+==limit_promised_amount_period==
 Период для limit_promised_amount<br>
 Текущее значение: 604800 
 
-===limit_cash_requests_out===
+==limit_cash_requests_out==
 Лимит для транзакции [[Транзакции#limit_cash_requests_out|limit_cash_requests_out]]<br>
 Текущее значение: 2 
 
-===limit_cash_requests_out_period===
+==limit_cash_requests_out_period==
 Период для limit_cash_requests_out<br>
 Текущее значение: 86400 
 
-===limit_change_geolocation===
+==limit_change_geolocation==
 Лимит для транзакции [[Транзакции#change_geolocation|change_geolocation]]<br>
 Текущее значение: 1 
 
-===limit_change_geolocation_period===
+==limit_change_geolocation_period==
 Период для limit_change_geolocation<br>
 Текущее значение: 86400 
 
-===limit_holidays===
+==limit_holidays==
 Лимит для транзакции [[Транзакции#new_holidays|new_holidays]]<br>
 Текущее значение: 10 
 
-===limit_holidays_period===
+==limit_holidays_period==
 Период для limit_holidays<br>
 Текущее значение: 604800 
 
-===limit_message_to_admin===
+==limit_message_to_admin==
 Лимит для транзакции [[Транзакции#message_to_admin|message_to_admin]]<br>
 Текущее значение: 30 
 
-===limit_message_to_admin_period===
+==limit_message_to_admin_period==
 Период для limit_message_to_admin<br>
 Текущее значение: 86400 
 
-===limit_mining===
+==limit_mining==
 Лимит для транзакции [[Транзакции#mining|mining]]<br>
 Текущее значение: 10 
 
-===limit_mining_period===
+==limit_mining_period==
 Период для limit_mining<br>
 Текущее значение: 86400 
 
-===limit_node_key===
+==limit_node_key==
 Лимит для транзакции [[Транзакции#change_node_key|change_node_key]]<br>
 Текущее значение: 5 
 
-===limit_node_key_period===
+==limit_node_key_period==
 Период для limit_node_key<br>
 Текущее значение: 86400 
 
-===limit_primary_key===
+==limit_primary_key==
 Лимит для транзакции [[Транзакции#change_primary_key|change_primary_key]]<br>
 Текущее значение: 2 
 
-===limit_primary_key_period===
+==limit_primary_key_period==
 Период для limit_primary_key<br>
 Текущее значение: 86400 
 
-===limit_votes_miners===
+==limit_votes_miners==
 Лимит для транзакции [[Транзакции#new_miner_update|new_miner_update]]<br>
 Текущее значение: 1 
 
-===limit_votes_miners_period===
+==limit_votes_miners_period==
 Период для limit_votes_miners<br>
 Текущее значение: 86400 
 
-===limit_votes_complex===
+==limit_votes_complex==
 Лимит для транзакции [[Транзакции#votes_complex|votes_complex]]<br>
 Текущее значение: 1 
 
-===limit_votes_complex_period===
+==limit_votes_complex_period==
 Период для limit_votes_complex<br>
 Текущее значение: 1209600 
 
-===limit_commission===
+==limit_commission==
 Лимит для транзакции [[Транзакции#change_commission|change_commission]]<br>
 Текущее значение: 3 
 
-===limit_commission_period===
+==limit_commission_period==
 Период для limit_commission<br>
 Текущее значение: 604800 
 
-===limit_new_miner===
+==limit_new_miner==
 Лимит для транзакции [[Транзакции#new_miner|new_miner]]<br>
 Текущее значение: 4 
 
-===limit_new_miner_period===
+==limit_new_miner_period==
 Период для limit_new_miner<br>
 Текущее значение: 86400 
 
-===limit_new_user===
+==limit_new_user==
 Лимит для транзакции [[Транзакции#new_user|new_user]]<br>
 Текущее значение: 10 
 
-===limit_new_user_period===
+==limit_new_user_period==
 Период для limit_new_user<br>
 Текущее значение: 2592000 
 
-===limit_for_repaid_fix===
+==limit_for_repaid_fix==
 Лимит для транзакции [[Транзакции#for_repaid_fix|for_repaid_fix]]<br>
 Текущее значение: 1 
 
-===limit_for_repaid_fix_period===
+==limit_for_repaid_fix_period==
 Период для limit_for_repaid_fix<br>
 Текущее значение: 86400 
 
-===max_block_size===
+==max_block_size==
 Максимальный размер блока<br>
 Текущее значение: 20000000 
 
-===max_block_user_transactions===
+==max_block_user_transactions==
 Максимальное кол-во транзакций от одного пользователя в блоке<br>
 Текущее значение: 300 
 
-===max_day_votes===
+==max_day_votes==
 Максимальное кол-во голосов, которые может отдать один майнер за сутки<br>
 Текущее значение: 100 
 
-===max_tx_count===
+==max_tx_count==
 Максимальное кол-во транзакций в одном блоке<br>
 Текущее значение: 10000 
 
-===max_tx_size===
+==max_tx_size==
 Максимальный размер одной транзакции<br>
 Текущее значение: 20000000 
 
-===max_user_transactions===
+==max_user_transactions==
 Не используется, скорее всего, клон от max_block_user_transactions<br>
 Текущее значение: 100
 
-===miners_keepers===
+==miners_keepers==
 Скольким майнерам копируем фото претендента в майнеры, который отправил в DC-сеть транзакцию [[Транзакции#new_miner|new_miner]]<br>
 Текущее значение: 10 
 
-===miner_points===
+==miner_points==
 Сколько дается баллов за голос за нового майнера<br>
 Текущее значение: 20 
 
-===miner_votes_0===
+==miner_votes_0==
 Сколько нужно набрать отрицательных голосов, чтобы заявка пользователя на апгрейд его аккаунта до майнерского была отклонена<br>
 Текущее значение: 10 
 
-===miner_votes_1===
+==miner_votes_1==
 Сколько нужно набрать отрицательных голосов, чтобы заявка пользователя на апгрейд его аккаунта до майнерского была одобрена<br>
 Текущее значение: 10 
 
-===miner_votes_period===
+==miner_votes_period==
 В течение какого периода длится голосование за нового майнера. Раньше этого времени голосование закончится не может. Исключение - если в системе менее 1000 майнеров, тогда админ имеет право решающего голоса, после которого голосование заканчивается<br>
 Текущее значение: 86400 
 
-===miner_votes_attempt===
+==miner_votes_attempt==
 Сколько попыток дается пользователю, чтобы стать майнером. Т.е. если он отправит 5 раз транзакцию [[Транзакции#new_miner|new_miner]] и 5 раз получит отказ, то стать майнером он уже не сможет<br>
 Текущее значение: 5
 
-===mining_votes_0===
+==mining_votes_0==
 Не используется<br>
 Текущее значение: 10 
 
-===mining_votes_1===
+==mining_votes_1==
 Не используется<br>
 Текущее значение: 10 
 
-===mining_votes_period===
+==mining_votes_period==
 Не используется<br>
 Текущее значение: 86400 
 
-===min_miners_keepers===
+==min_miners_keepers==
 Минимальное кол-во майнеров, которые должны сохранить к себе фото претендента в майнеры и отправить свои голоса в сеть<br>
 Текущее значение: 4 
 
-===node_voting===
+==node_voting==
 Лимит для транзакции [[Транзакции#votes_node_new_miner|votes_node_new_miner]]<br>
 Текущее значение: 200 
 
-===node_voting_period===
+==node_voting_period==
 Период для node_voting<br>
 Текущее значение: 86400 
 
-===rollback_blocks_1===
+==rollback_blocks_1==
 На сколько блоков в прошлое допустим откат, если блок прислан другим нодом<br>
 Текущее значение: 30 
 
-===rollback_blocks_2===
+==rollback_blocks_2==
 На сколько блоков в прошлое допустим откат, если идет сбор блоков через [[Демоны#blocks_collection.php|blocks_collection.php]]<br>
 Текущее значение: 1440 
 
-===system_commission===
+==system_commission==
 Системная комиссия, которая начисляется [[Админ|админу]]<br>
 Текущее значение: 0
 
-===points_factor===
+==points_factor==
 Чтобы получать майнерский %, нужно каждый месяц набирать кол-во баллов не менее, чем Сумма баллов всех майнеров за месяц / кол-во майнеров * Коэффициент. Коэффициент - это points_factor
 
-===sleep===
+==sleep==
 is_ready - время, которые нужно на то, чтобы ноды успели обменяться своими tesblock. generator - время на то, чтобы ноды успели сгенерировать блок. Когда тр-ий будет много, generator надо будет увеличить 1,2,4,8,16,32,64,128,256,512,1024,2048,4096,8192<br>
 Текущее значение: {"is_ready":[0,5,10,15,20,40,80,128,256,512,1024,2048,4096,8192],"generator":[120,120,120,120,120,120,120,120,120,120,120,120,120,120]}
 
-===limit_change_host===
+==limit_change_host==
 Сколько раз можно менять адрес ноды<br>
 Текущее значение: 3 
 
-===limit_change_host_period===
+==limit_change_host_period==
 Период для limit_change_host<br>
 Текущее значение: 86400 
 
-===min_miners_of_voting===
+==min_miners_of_voting==
 Сколько должно набраться майнеров с конкретной валютой, чтобы за неё можно было голосовать<br>
 Текущее значение: 5 
 
-===min_hold_time_promise_amount===
+==min_hold_time_promise_amount==
 Сколько времени обещанная сумма должна пролежать у юзера, прежде чем он получит право голосовать за данную валюту. Это защита от атаки клонов, когда каким-то образом 100500 майнеров прошли проверку, добавили какую-то валюту и проголосовали за reduction 50%. Это время админу, чтобы заметить и среагировать на такую атаку<br>
 Текущее значение: 3600 
 
-===min_promised_amount===
+==min_promised_amount==
 На сколько частей можно разбить обещанную сумму, на которую шлется запрос<br>
 Текущее значение: 5 
 
-===points_update_time===
+==points_update_time==
 На какое время выдается статус "miner" или "passive_miner" для майнеров ([[Описание таблиц#miners_data|miners_data]]). Меняться может из-за [[Баллы|баллов]].<br>
 Текущее значение: 2592000
 
-===reduction_period===
+==reduction_period==
 Раз во сколько секунд можно создавать новое reduction для каждой валюты ([[Транзакции#new_reduction|new_reduction]])<br>
 Текущее значение: 1209600 
 
-===new_pct_period===
+==new_pct_period==
 Раз во сколько секунд можно менять % для всех валют вместе ([[Транзакции#new_pct|new_pct]])<br>
 Текущее значение: 1209600 
 
-===new_max_promised_amount===
+==new_max_promised_amount==
 Раз во сколько секунд можно менять макс. обещанную сумму для всех валют вместе ([[Транзакции#new_max_promised_amount|new_max_promised_amount]])<br>
 Текущее значение: 1209600
 
-===new_max_other_currencies===
+==new_max_other_currencies==
 Раз во сколько секунд можно менять макс. число других валют для всех валют вместе ([[Транзакции#new_max_other_currencies|new_max_other_currencies]])<br>
 Текущее значение: 1209600 
 
-===cash_request_time===
+==cash_request_time==
 Через сколько секунд можно слать новый запрос [[Транзакции#cash_request_out|cash_request_out]], если не был отправлен [[Транзакции#cash_request_in|cash_request_in]] с верным кодом. Оно же - на сколько сек замораживается указанная в cash_request_out сумма, пока статус не станет approved. Оно же - через сколько сек можно получить новый запрос, если на предыдущий не был сгенерирован cash_request_in<br>
 Текущее значение: 172800 
 
-===miner_newbie_time===
+==miner_newbie_time==
 Если не прошло miner_newbie_time с момента регистрации нового майнера, то он не может слать в DC-сеть следующие транзакции: [[Транзакции#new_user|new_user]], [[Транзакции#cash_request_out|cash_request_out]] (исключение, если запрос идет на ту сумму, которую майнер уже успел отдать по запросу cash_request_out),[[Транзакции#votes_complex|votes_complex]]<br>
 Текущее значение: 3600 
 
 
-=== См. также ===
+== См. также ==
 * [[Транзакции]]
 * [[Блок]]
 * [[Block chain]]
