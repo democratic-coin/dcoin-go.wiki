@@ -13,7 +13,7 @@
 * [[Mining | Mining]]
 * [[Reduction of coins]]
 * [[Promised amount]]
-<br>
+<br><br>
 |  |
 '''How it works?'''
 * [[Holidays]]
@@ -28,6 +28,7 @@
 * [[Restoration access]]
 * [[API Integration]]
 * [[Arbitration]]
+<br>
 | |
 '''Technical details'''
 * [[Block chain]]
