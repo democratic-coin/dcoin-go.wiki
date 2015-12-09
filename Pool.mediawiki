@@ -6,7 +6,7 @@ Every [[miner]] can transfer his/her [[node | node]] into a pool. A node may be 
 |-
 ! Address !! cost
 |-
-| [Http://pool.democratic-coin.com pool.democratic-coin.com] || FREE
+| [http://pool.democratic-coin.com pool.democratic-coin.com] || FREE
 |}
 
 ==Risks related with pools== 
