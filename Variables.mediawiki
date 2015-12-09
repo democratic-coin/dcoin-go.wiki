@@ -1,0 +1,296 @@
+In Dcoin there are some variables that are stored in the table [[Description for tables#variables | variables]]. They can change the [[admin]] with the transaction [[Transactions#admin_variables | admin_variables]]
+
+=== alert_error_time ===
+If the user is different from the time ntp_time over alert_error_time seconds, the notification will be displayed in the interface <br>
+Current value: 5
+
+=== error_time ===
+Allowable error in the generation time block <br>
+Current value: 10
+
+=== promised_amount_points ===
+How many points are given for a vote for the promised sum <br>
+Current value: 5
+
+=== promised_amount_votes_0 ===
+How long should I dial the negative vote to the new promised sum was rejected <br>
+Current value: 10
+
+=== promised_amount_votes_1 ===
+How much to gain positive vote to the new promised amount was approved <br>
+Current value: 10
+
+=== promised_amount_votes_period ===
+How long lasts a vote for a new promised amount. Before this time can not vote to end. Exception - if the system has less than 1,000 miners, then the admin has a casting vote, after which the ballot is <br>
+Current value: 86400
+
+=== holidays_max ===
+The maximum length of [[holidays | holidays]] <br>
+Current value: 31536000
+
+=== limit_abuses ===
+How many miners can send [[Complaints_about_Miners|complaint]] <br>
+Current value: 100
+
+=== limit_abuses_period ===
+Period for limit_abuses <br>
+Current value: 86400
+
+=== limit_promised_amount ===
+Limit for the transaction [[Transactions#change_promised_amount | change_promised_amount]], [[Transactions#new_promised_amount | new_promised_amount]], [[Transactions#del_promised_amount | del_promised_amount]] <br>
+Current value: 10
+
+=== limit_promised_amount_period ===
+Period for limit_promised_amount <br>
+Current value: 604800
+
+=== limit_cash_requests_out ===
+Limit for the transaction [[Transactions#limit_cash_requests_out | limit_cash_requests_out]] <br>
+Current value: 2
+
+=== limit_cash_requests_out_period ===
+Period for limit_cash_requests_out <br>
+Current value: 86400
+
+=== limit_change_geolocation ===
+Limit for the transaction [[Transactions#change_geolocation | change_geolocation]] <br>
+Current value: 1
+
+=== limit_change_geolocation_period ===
+Period for limit_change_geolocation <br>
+Current value: 86400
+
+=== limit_holidays ===
+Limit for the transaction [[Transactions#new_holidays | new_holidays]] <br>
+Current value: 10
+
+=== limit_holidays_period ===
+Period for limit_holidays <br>
+Current value: 604800
+
+=== limit_message_to_admin ===
+Limit for the transaction [[Transactions#message_to_admin | message_to_admin]] <br>
+Current value: 30
+
+=== limit_message_to_admin_period ===
+Period for limit_message_to_admin <br>
+Current value: 86400
+
+=== limit_mining ===
+Limit for the transaction [[Transactions#mining | mining]] <br>
+Current value: 10
+
+=== limit_mining_period ===
+Period for limit_mining <br>
+Current value: 86400
+
+=== limit_node_key ===
+Limit for the transaction [[Transactions#change_node_key | change_node_key]] <br>
+Current value: 5
+
+=== limit_node_key_period ===
+Period for limit_node_key <br>
+Current value: 86400
+
+=== limit_primary_key ===
+Limit for the transaction [[Transactions#change_primary_key | change_primary_key]] <br>
+Current value: 2
+
+=== limit_primary_key_period ===
+Period for limit_primary_key <br>
+Current value: 86400
+
+=== limit_votes_miners ===
+Limit for the transaction [[Transactions#new_miner_update | new_miner_update]] <br>
+Current value: 1
+
+=== limit_votes_miners_period ===
+Period for limit_votes_miners <br>
+Current value: 86400
+
+=== limit_votes_complex ===
+Limit for the transaction [[Transactions#votes_complex | votes_complex]] <br>
+Current value: 1
+
+=== limit_votes_complex_period ===
+Period for limit_votes_complex <br>
+Current value: 1209600
+
+=== limit_commission ===
+Limit for the transaction [[Transactions#change_commission | change_commission]] <br>
+Current value: 3
+
+=== limit_commission_period ===
+Period for limit_commission <br>
+Current value: 604800
+
+=== limit_new_miner ===
+Limit for the transaction [[Transactions#new_miner | new_miner]] <br>
+Current value: 4
+
+=== limit_new_miner_period ===
+Period for limit_new_miner <br>
+Current value: 86400
+
+=== limit_new_user ===
+Limit for the transaction [[Transactions#new_user | new_user]] <br>
+Current value: 10
+
+=== limit_new_user_period ===
+Period for limit_new_user <br>
+Current value: 2592000
+
+=== limit_for_repaid_fix ===
+Limit for the transaction [[Transactions#for_repaid_fix | for_repaid_fix]] <br>
+Current value: 1
+
+=== limit_for_repaid_fix_period ===
+Period for limit_for_repaid_fix <br>
+Current value: 86400
+
+=== max_block_size ===
+The maximum block size <br>
+Current value: 20000000
+
+=== max_block_user_transactions ===
+Maximum number of transactions from one user to block <br>
+Current value: 300
+
+=== max_day_votes ===
+Maximum number of voices that can give one miner per day <br>
+Current value: 100
+
+=== max_tx_count ===
+Maximum number of transactions in a single block <br>
+Current value: 10000
+
+=== max_tx_size ===
+The maximum size of a single transaction <br>
+Current value: 20000000
+
+=== max_user_transactions ===
+Not used, most likely a clone of max_block_user_transactions <br>
+Current value: 100
+
+=== miners_keepers ===
+How many Miner photo copy of the applicant in the miners, who sent in the DC-network transaction [[Transactions#new_miner | new_miner]] <br>
+Current value: 10
+
+=== miner_points ===
+How much is given credit as the voice of the new miner <br>
+Current value: 20
+
+=== miner_votes_0 ===
+How long should I dial the negative vote to request the user to upgrade his account to maynerskogo was rejected <br>
+Current value: 10
+
+=== miner_votes_1 ===
+How long should I dial the negative vote to request the user to upgrade his account to maynerskogo was approved <br>
+Current value: 10
+
+=== miner_votes_period ===
+How long lasts a vote for the new miner. Before this time the vote can not be over. Exception - if the system has less than 1,000 miners, then the admin has a casting vote, after which the ballot is <br>
+Current value: 86400
+
+=== miner_votes_attempt ===
+How much is given to the user attempts to become a miner. Ie if he will send 5 times the transaction [[Transactions#new_miner | new_miner]] and 5 times will be denied, then become a miner, he will not be able <br>
+Current value: 5
+
+=== mining_votes_0 ===
+Not used <br>
+Current value: 10
+
+=== mining_votes_1 ===
+Not used <br>
+Current value: 10
+
+=== mining_votes_period ===
+Not used <br>
+Current value: 86400
+
+=== min_miners_keepers ===
+Minimum number of miners who have to save the photo to his challenger in miners and send their votes to the network <br>
+Current value: 4
+
+=== node_voting ===
+Limit for the transaction [[Transactions#votes_node_new_miner | votes_node_new_miner]] <br>
+Current value: 200
+
+=== node_voting_period ===
+Period for node_voting <br>
+Current value: 86400
+
+=== rollback_blocks_1 ===
+How many blocks in the past say rollback, if the unit is sent to the other nodom <br>
+Current value: 30
+
+=== rollback_blocks_2 ===
+How many blocks in the past let rollback if there is a gathering of blocks through the [[Daemons#blocks_collection.php | blocks_collection.php]] <br>
+The current value of 1440
+
+=== system_commission ===
+System Commission, which is charged [[admin | admin]] <br>
+Current value: 0
+
+=== points_factor ===
+To get maynersky%, you need every month to recruit number of points not less than the sum of the scores of all miners in the past month / number of miners * factor. Factor - it points_factor
+
+=== sleep ===
+is_ready - the time that you need to ensure that the nodes have exchanged their tesblock. generator - the time to ensure that the node had to generate a block. When tr-s will be many, generator will need to increase 1,2,4,8,16,32,64,128,256,512,1024,2048,4096,8192 <br>
+Current value: {"is_ready":[0,5,10,15,20,40,80,128,256,512,1024,2048,4096,8192],"generator":[120,120,120,120,120,120,120,120,120,120,120,120,120,120]}
+
+=== limit_change_host ===
+How many times can I change the address of the node <br>
+Current value: 3
+
+=== limit_change_host_period ===
+Period for limit_change_host <br>
+Current value: 86400
+
+=== min_miners_of_voting ===
+How much should gain miners with a particular currency that for her it was possible to vote <br>
+Current value: 5
+
+=== min_hold_time_promise_amount ===
+What time is the promised amount must lie at the user before it will be entitled to vote for a given currency. This is a defense against the attack of clones when somehow 100,500 miners have been tested, added some currency, and voted for a 50% reduction. This time the administrator to notice and react to such an attack <br>
+Current value: 3600
+
+=== min_promised_amount ===
+Into how many parts can be divided into the promised sum, which sends a request <br>
+Current value: 5
+
+=== points_update_time ===
+What time is given the status of "miner" or "passive_miner" for miners ([[Description for tables#miners_data | miners_data]]). May change due to [[Crediting|credit]]. <br>
+Current value: 2592000
+
+=== reduction_period ===
+Just how many seconds you can create a new reduction for each currency ([[Transactions#new_reduction | new_reduction]]) <br>
+Current value: 1209600
+
+=== new_pct_period ===
+Just how many seconds you can change the% for all currencies together ([[Transactions#new_pct | new_pct]]) <br>
+Current value: 1209600
+
+=== new_max_promised_amount ===
+Just how many seconds you can change the max. the promised amount for all currencies together ([[Transactions#new_max_promised_amount | new_max_promised_amount]]) <br>
+Current value: 1209600
+
+=== new_max_other_currencies ===
+Just how many seconds you can change the max. Other rates for all currencies together ([[Transactions#new_max_other_currencies | new_max_other_currencies]]) <br>
+Current value: 1209600
+
+=== cash_request_time ===
+After how many seconds you can send a new request [[Transactions#cash_request_out | cash_request_out]], if you have not been sent to [[Transactions#cash_request_in | cash_request_in]] with the correct code. It is the same - how many seconds freezes specified in cash_request_out programming until the status will not be approved. It is the same - how many seconds you can get a new request if the previous was not generated cash_request_in <br>
+Current value: 172800
+
+=== miner_newbie_time ===
+If not passed miner_newbie_time since registering a new miner, he can not send in the DC-network following transactions: [[Transactions#new_user | new_user]], [[Transactions#cash_request_out | cash_request_out]] (an exception if the request is for the amount that the miner has already negotiated to give cash_request_out), [[Transactions#votes_complex | votes_complex]] <br>
+Current value: 3600
+
+
+==See also==
+* [[Transactions]]
+* [[Block]]
+* [[Block chain]]
+* [[Block Generating Miner]]
+
