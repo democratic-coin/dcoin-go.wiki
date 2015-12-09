@@ -1,0 +1,7 @@
+''You were possibly looking for [[Exchange|exchanges to buy/sell dcoins for fiat]].''<br> <br>
+Dcoin features [[Currencies | 79 types of currencies]] to trade on the inbuilt decentralized currency exchange. When [[Transactions#new_forex_order|creating an order]] one specifies a commission, which may equal 0. The higher the commission, the sooner the order will go to the DC-network. [[Commission]] is charged to the [[ Block Generating Miner|block generating miner]] at the time of the order creation. In other words, even if the order is not executed, or if it is deleted, commission still goes to the generating miner. This is a protection from DOS-attacks by generating large number of orders.
+
+==See also==
+* [[Block Generating Miner]]
+* [[Commission]]
+* [[Exchange]]
