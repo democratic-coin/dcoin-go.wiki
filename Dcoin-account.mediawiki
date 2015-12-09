@@ -1,0 +1,6 @@
+Every user in Dcoin receives the [[Description for tables#users|ID]]. This ID is also the account number. Coins of any currencies may be transferred from one account to another. “Wallets” is also often used for convenience. 
+
+
+==See also==
+* [[Miner]]
+* [[Anonymous]]
