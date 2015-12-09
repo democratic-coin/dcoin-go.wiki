@@ -1,1 +1,56 @@
+ 
+{|cellpadding="2" style="background-color: inherit;"
+|-
+| scope="col" style="width: 250px;vertical-align: top;" |
+'''About Dcoin'''
+* [[Dcoin | What is Dcoin?]]
+* [[Dcoin FAQ | Frequent questions Dcoin (FAQ)]]
+* [http://dcoinforum.org/ Forum]
+'''How it works?'''
+* [[Anonymous]]
+* [[Miner]]
+* [[Dcoin account]]
+* [[Commission]]
+* [[Mining | Mining]]
+* [[Reduction of coins]]
+* [[Promised amount]]
+<br>
+| scope="col" style="width: 250px;vertical-align: top;" |
+'''How it works?'''
+* [[Holidays]]
+* [[Pool|Pool]]
+* [[Currency Exchange]]
+* [[Points]]
+* [[Admin]]
+* [[Private-key|Private key]]
+* [[Exchange]]
+* [[Decentralized crowdfunding]]
+* [[Crediting‎]]
+* [[Restoration access]]
+* [[API Integration]]
+* [[Arbitration]]
+
+
+| scope="col" style="width: 250px;vertical-align: top;" |
+
+
+
+
+'''Technical details'''
+* [[Block chain]]
+* [[Description for tables]]
+* [[Block]]
+* [[Transactions]]
+* [[Daemons]]
+* [[Variables]]
+* [[Block Generating Miner]]
+* [[Node-key]]
+* [[DC-Network Attacks]]
+
+'''Security'''
+* [[Triple signature]]
+* [[High Security Mode]]
+
+|}
+
 [[http://dcoin.club/wiki-files/infographic-en.png]]
