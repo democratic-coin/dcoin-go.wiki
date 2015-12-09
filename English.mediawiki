@@ -1,7 +1,7 @@
  
-{|cellpadding="2" style="background-color: inherit;"
+{|
 |-
-| scope="col" style="width: 250px;vertical-align: top;" |
+|  |
 '''About Dcoin'''
 * [[Dcoin | What is Dcoin?]]
 * [[Dcoin FAQ | Frequent questions Dcoin (FAQ)]]
@@ -15,7 +15,7 @@
 * [[Reduction of coins]]
 * [[Promised amount]]
 <br>
-| scope="col" style="width: 250px;vertical-align: top;" |
+|  |
 '''How it works?'''
 * [[Holidays]]
 * [[Pool|Pool]]
@@ -31,7 +31,7 @@
 * [[Arbitration]]
 
 
-| scope="col" style="width: 250px;vertical-align: top;" |
+| |
 
 
 
