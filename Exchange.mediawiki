@@ -1,0 +1,8 @@
+{|class="wikitable"
+|-
+! Address !! Trading
+|-
+| [Http://dcoinsimple.com dcoinsimple.com] || DUSD / USD, DWOC / USD
+|}
+If you want to add Dcoin trading to your exchange, you shall take into account the possibility of [[Reduction_of_coins|the coin value decrease transaction]] for any Dcoin-currency. When such transaction occurs, you shall stop trading and decrease balances and all orders under such currency. Please send any questions to hello@dcoin.me.
+
