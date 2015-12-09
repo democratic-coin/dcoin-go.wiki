@@ -1,0 +1,1166 @@
+После установки [https://github.com/c-darwin/dcoin исходников] создается локальная база данных, которая наполняется данными, получаемыми из [[блок|блоков]], которые берутся из [[Block chain|блок-чеина]]. В данной статье описаны все используемые таблицы.
+
+==abuses==
+Абузы на [[майнер|майнеров]]<br>
+*user_id bigint(20)<Br>
+*from_user_id bigint(20)<Br>
+*comment varchar(255)<Br>
+*time int(11)<Br>
+
+==admin_blog==
+Блог [[админ|админа]]<br>
+*id int(11) <br>
+*time int(10)<br>
+*lng varchar(5)<br>
+*title varchar(255)<br>
+*message text<br>
+
+==alert_messages==
+Сообщения от админа, которые выводятся в интерфейсе софта<br>
+*id int(11) <br>
+*notification tinyint(1)<br>
+*close tinyint(1) - Юзер может закрыть сообщение, и оно больше не появится<br>
+*message text - json. Каждому языку свое сообщение и gen - для тех, на кого языков не хватило<br>
+*currency_list varchar(1024) - Для каких валют выводим сообщение. ALL - всем<br>
+*block_id int(10)  - Для откатов<br>
+
+==block_chain==
+Главная таблица. Хранит цепочку блоков<br>
+*id int(11)<br>
+*hash binary(32) - Хэш от полного заголовка блока (new_block_id,prev_block_hash,merkle_root,time,user_id,level). Используется как PREV_BLOCK_HASH<br>
+*head_hash binary(32) - Хэш от заголовка блока (user_id,block_id,prev_head_hash). Используется для обновления head_hash в info_block при восстановлении после вилки в upd_block_info()<br>
+*data longblob<br>
+
+==cash_requests==
+Запросы на обмен DC на наличные<br>
+*id bigint(20) <br>
+*time int(10)  - Время создания запроса. От него отсчитываем 48 часов<br>
+*from_user_id bigint(20)<br>
+*to_user_id bigint(20)<br>
+*notification tinyint(1)<br>
+*currency_id tinyint(3)<br>
+*amount decimal(13,2)  - На эту сумму должны быть выданы наличные<br>
+*hash_code binary(32) - Хэш от кода, а сам код передается при личной встрече. <br>
+*enum('approved','pending') DEFAULT 'pending'  - Если в блоке указан верный код для хэша, то тут будет approved. Rejected нет, т.к. можно и без него понять, что запрос не выполнен, просто посмотрев время<br>
+*for_repaid_del_block_id int(11)   - если больше нет for_repaid ни по одной валюте у данного юзера, то нужно проверить, нет ли у него просроченных cash_requests, которым нужно отметить for_repaid_del_block_id, чтобы cash_request_out не переводил более обещанные суммы данного юзера в for_repaid из-за просроченных cash_requests<br>
+*del_block_idint(11)   - Во время reduction все текущие cash_requests, т.е. по которым не прошло 2 суток, удаляются<br>
+
+==cf_lang==
+Список языков
+*id` int(11) - ID языка
+*name` varchar(200) - язык
+
+
+==cf_comments==
+Комментарии к проектам
+*id int(11)
+*user_id int(11)
+*projectid int(11)
+*lang_id` tinyint(4)
+*comment varchar(255)
+*time int(11) -  Для того, чтобы можно было отсчитать время до размещения следующего коммента
+*block_id int(11) - Для откатов
+
+==cf_funding==
+*id int(11)
+*project_id int(11)
+*user_id int(11)
+*amount decimal(15,2)
+*currency_id int(11)
+*time int(11) - DC растут с юзерским %
+*block_id int(11) - Для откатов
+*del_block_id int(11) - Фундер передумал и до завершения проекта вернул деньги
+*checked tinyint(1) - Для определения по крону cf_project.funding и cf_project.funding
+*del_checked tinyint(1) - Для определения по крону cf_project.funding и cf_project.funding
+
+==cf_currency==
+Валюта, которая создается после успешного завершения проекта
+*id bigint(20) - ID идет от 1000, чтобы id CF-валют не пересекались с DC-валютами
+*name char(7)
+*project_id bigint(20)
+
+==cf_projects==
+*id bigint(20)
+*user_id int(11)
+*currency_id tinyint(4)
+*amount int(11)
+*funding decimal(15,2) - Получаем в кроне. Сколько собрано средств. Нужно для вывода проектов в каталоге, чтобы не дергать cf_funding',
+*funders int(11) - Получаем в кроне. Кол-во инвесторов. Нужно для вывода проектов в каталоге, чтобы не дергать cf_funding',
+*project_currency_name char(7)
+*start_time int(11)
+*end_time int(11)
+*latitude decimal(8,5)
+*longitude decimal(8,5)
+*country varchar(100)
+*city varchar(100)
+*category_id smallint(6)
+*close_block_id int(11) - Чтобы знать, когда проект завершился и можно было бы удалить старые данные из cf_funding. Также используется для определения статус проекта - открыт/закрыт',
+*del_block_id int(11) - Проект был закрыт автором, а средства возвращены инвесторам',
+*block_id int(11) - Для откатов',
+*log_id bigint(20)
+*geo_checked tinyint(1) - По крону превращаем координаты в названия страны и города и отмечаем тут',
+
+==cf_projects_data==
+*id bigint(20)
+*hide tinyint(1)
+*project_id bigint(20)
+*lang_id tinyint(4)
+*blurb_img varchar(50)
+*head_img varchar(50)
+*description_img varchar(50)
+*picture varchar(50) - Если нет видео, то выводится эта картинка',
+*video_type varchar(10)
+*video_url_id varchar(50)
+*news_img varchar(50)
+*links varchar(512)
+*log_id bigint(20)
+
+==currency==
+*id tinyint(3) <br>
+*name char(3)<br>
+*full_name varchar(50)<br>
+*max_other_currencies tinyint(3)  - Со сколькими валютами данная валюта может майниться<br>
+*tmp_curs double<br>
+*log_id int(11)<br>
+
+==log_currency==
+*log_id int(11) <br>
+*max_other_currencies tinyint(3)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==daemons==
+Демоны
+*name char(15) - Кодовое обозначение демона<br>
+*script char(40) - Название скрипта<br>
+*param char(5) - Параметры для запуска<br>
+*pid int(11) - Pid демона для детекта дублей<br>
+*time int(11) - Время последней активности демона<br>
+*first tinyint(1)<br>
+*memory int(11)<br>
+*restart tinyint(1) - Команда демону, что нужно выйти<br>
+
+==faces==
+Точки по каждому майнеру<br>
+*user_id bigint(20)<br>
+*race tinyint(1) - Раса. От 1 до 3<br>
+*country tinyint(3)<br>
+*version int(11) - Версия набора точек<br>
+*status enum('pending','used') DEFAULT 'pending'  - При new_miner ставим pending, при отрицательном завершении юзерского голосования - pending. used ставится, только если юзерское голосование завершилось положительно' ,
+*f1 float - Отрезок 1<br>
+*f2 float<br>
+*f3 float<br>
+*f4 float<br>
+*f5 float<br>
+*f6 float<br>
+*f7 float<br>
+*f8 float<br>
+*f9 float<br>
+*f10 float<br>
+*f11 float<br>
+*f12 float<br>
+*f13 float<br>
+*f14 float<br>
+*f15 float<br>
+*f16 float<br>
+*f17 float<br>
+*f18 float<br>
+*f19 float<br>
+*f20 float<br>
+*p1 float<br>
+*p2 float<br>
+*p3 float<br>
+*p4 float<br>
+*p5 float<br>
+*p6 float<br>
+*p7 float<br>
+*p8 float<br>
+*p9 float<br>
+*p10 float<br>
+*p11 float<br>
+*p12 float<br>
+*p13 float<br>
+*p14 float<br>
+*p15 float<br>
+*p16 float<br>
+*p17 float<br>
+*p18 float<br>
+*p19 float<br>
+*p20 float<br>
+*log_id bigint(20)<br>
+
+==geolocation==
+Местоположение майнера<br>
+*id bigint(20) <br>
+*user_id int(11)<br>
+*latitude decimal(8,5)<br>
+*longitude decimal(8,5)<br>
+*votes_start_time int(11)  - Время начала сбора голосов, т.е. время попадания записи в блок<br>
+*votes_0 int(11) - Голоса за<br>
+*votes_1 int(11) - Голоса против<br>
+*enum('approved','rejected','pending') DEFAULT 'pending'  - pending-идет сбор голосов<br>
+*block_id bigint(20) - Блок, в котором была добавлена запись. Для отката, чтобы точно знать, что удалять<br>
+
+==holidays==
+Время, в которое майнер не получает %, т.к. отдыхает<br>
+*id bigint(20) <br>
+*user_id bigint(20)<br>
+*delete tinyint(1) - 1-удалено. нужно для отката<br>
+*start_time int(11)<br>
+*end_time int(11)<br>
+
+==info_block==
+Текущий блок, данные из которого мы уже занесли к себе<br>
+*hash binary(32) - Хэш от полного заголовка блока (new_block_id,prev_block_hash,merkle_root,time,user_id,level). Используется как prev_hash<br>
+*head_hash binary(32) - Хэш от заголовка блока (user_id,block_id,prev_head_hash)<br>
+*block_id int(11)<br>
+*time int(10)  - Время создания блока<br>
+*level tinyint(4)  - На каком уровне был сгенерирован блок<br>
+*current_version varchar(50) DEFAULT '0.0.1' ,
+*sent tinyint(4) - Был ли блок отправлен нодам, указанным в nodes_connections'
+
+==my_new_users==
+Чтобы после генерации нового юзера не потерять его приватный ключ, можно сохранить его тут<br>
+*user_id int(10)<br>
+*add_time int(11) - для удаления старых my_pending<br>
+*public_key varchar(3096) - Нужен, просто чтобы опознать в блоке зареганного юзера и отметить approved<br>
+*private_key varchar(3096)<br>
+*enum('my_pending','approved') DEFAULT 'my_pending'
+
+==promised_amount==
+*id bigint(20) <br>
+*del_block_id int(11)<br>
+*user_id bigint(16)<br>
+*amount decimal(13,2) - Обещанная сумма. На неё влияет reduction, и она будет урезаться при обновлении max_promised_amount (очень важно на случай деноминации фиата). Если же статус = repaid, то тут хранится кол-во денег, которые майнер отдал. Нужно хранить, только чтобы знать общую сумму и не превысить max_promised_amount. Для WOC  amount не нужен, т.к. WOC полностью зависит от max_promised_amount<br>
+*amount_backup decimal(13,2) - Нужно для откатов при reduction<br>
+*currency_id tinyint(3)<br>
+*ps1 smallint (5)  - ID платежной системы, в валюте которой он готов сделать перевод в случае входящего запроса<br>
+*ps2 smallint (5)<br>
+*ps3 smallint (5)<br>
+*ps4 smallint (5)<br>
+*ps5 smallint (5)<br>
+*start_time int(11) - Используется, когда нужно узнать, кто имеет право голосовать за данную валюту, т.е. прошло ли 60 дней с момента получения статуса miner или repaid(учитывая время со статусом miner). Изменяется при каждой смене статуса. Существует только со статусом mining и repaid. Это защита от атаки клонов, когда каким-то образом 100500 майнеров прошли проверку, добавили какую-то валюту и проголосовали за reduction 90%. 90 дней - это время админу, чтобы заметить и среагировать на такую атаку<br>
+*enum('pending','mining','rejected','repaid','change_geo','suspended') DEFAULT 'pending'  - pending - при первом добавлении или при повторном запросе.  change_geo ставится, когда идет смена местоположения, suspended - когда админ разжаловал майнера в юзеры. TDC набегают, только когда статус mining, repaid с майнерским или же юзерским % (если статус майнера = passive_miner)<br>
+*status_backup *enum('pending','mining','rejected','repaid','change_geo','suspended') DEFAULT ''  - Когда админ банит майнера, то в status пишется suspended, а сюда - статус из  *status<br>
+*tdc_amount decimal(13,2) - Набежавшая сумма за счет % роста. Пересчитывается при переводе TDC на кошелек<br>
+*tdc_amount_backup decimal(13,2) - Нужно для откатов при reduction<br>
+*tdc_amount_update int(11)  - Время обновления tdc_amount<br>
+*video_type varchar(100)<br>
+*video_url_id varchar(255) - Если пусто, то видео берем по ID юзера.flv. На видео майнер говорит, что хочет майнить выбранную валюту<br>
+*votes_start_time int(11) - При каждой смене местоположения начинается новое голосование. Менять местоположение можно не чаще раза в сутки<br>
+*votes_0 int(11)<br>
+*votes_1 int(11)<br>
+*woc_block_id int(11) - Нужно для отката добавления woc<br>
+*cash_request_out_time int(11) - Любой cash_request_out приводит к появлению данной записи у получателя запроса. Убирается она только после того, как у юзера не остается непогашенных cash_request-ов. Нужно для reduction_generator, чтобы учитывать только те обещанные суммы, которые еще не заморожены невыполенными cash_request-ами<br>
+*cash_request_out_time_backup int(11) - Используется в new_reduction()<br>
+*cash_request_in_block_id int(11) - Нужно для отката cash_request_in<br>
+*del_mining_block_id int(11) - Нужно для отката del_promised_amount<br>
+*log_id bigint(20)<br>
+
+==log_cf_projects==
+*log_id bigint(20)
+*category_id tinyint(4)
+*block_id int(11)
+*prev_log_id bigint(20)
+
+==log_cf_projects_data==
+*log_id bigint(20)
+*hide tinyint(1)
+*lang_id tinyint(4)
+*blurb_img varchar(50)
+*head_img varchar(50)
+*description_img varchar(50)
+*picture varchar(50)
+*video_type varchar(10)
+*video_url_id varchar(50)
+*news_img varchar(50)
+*links varchar(512)
+*block_id int(11)
+*prev_log_id bigint(20)
+
+==log_promised_amount==
+*log_id bigint(20) <br>
+*del_block_id int(11)<br>
+*amount decimal(13,2)<br>
+*amount_backup decimal(13,2)<br>
+*start_time int(11)<br>
+*enum('pending','mining','rejected','repaid','change_geo','suspended') <br>
+*status_backup enum('pending','mining','rejected','repaid','change_geo','suspended','')  DEFAULT '<br>
+*tdc_amount decimal(13,2) <br>
+*tdc_amount_update int(11)<br>
+*video_type varchar(100)<br>
+*video_url_id varchar(255) - Если пусто, то видео берем по ID юзера.flv. На видео майнер говорит, что хочет майнить выбранную валюту<br>
+*votes_start_time int(11) - При каждой смене местоположения начинается новое голосование<br>
+*votes_0 int(11)<br>
+*votes_1 int(11)<br>
+*cash_request_out_time int(11)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==log_faces==
+Точки по каждому юзеру<br>
+*log_id bigint(20) <br>
+*user_id bigint(20)<br>
+*race tinyint(1)<br>
+*country tinyint(3)<br>
+*version int(11) - Версия набора точек<br>
+*enum('approved','rejected','pending')<br>
+*f1 float - Отрезок 1<br>
+*f2 float<br>
+*f3 float<br>
+*f4 float<br>
+*f5 float<br>
+*f6 float<br>
+*f7 float<br>
+*f8 float<br>
+*f9 float<br>
+*f10 float<br>
+*f11 float<br>
+*f12 float<br>
+*f13 float<br>
+*f14 float<br>
+*f15 float<br>
+*f16 float<br>
+*f17 float<br>
+*f18 float<br>
+*f19 float<br>
+*f20 float<br>
+*p1 float<br>
+*p2 float<br>
+*p3 float<br>
+*p4 float<br>
+*p5 float<br>
+*p6 float<br>
+*p7 float<br>
+*p8 float<br>
+*p9 float<br>
+*p10 float<br>
+*p11 float<br>
+*p12 float<br>
+*p13 float<br>
+*p14 float<br>
+*p15 float<br>
+*p16 float<br>
+*p17 float<br>
+*p18 float<br>
+*p19 float<br>
+*p20 float<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+
+==log_miners_data==
+*log_id bigint(20) <br>
+*user_id int(11)<br>
+*miner_id int(11)<br>
+*reg_time int(11)<br>
+*enum('miner','user','passive_miner','suspended_miner')<br>
+*node_public_key varbinary(512)<br>
+*face_hash varchar(128)<br>
+*profile_hash varchar(128)<br>
+*photo_block_id int(11)<br>
+*photo_max_miner_id int(11)<br>
+*miners_keepers tinyint(3)<br>
+*face_coords varchar(1024)<br>
+*profile_coords varchar(1024)<br>
+*video_type varchar(100)<br>
+*video_url_id varchar(255)<br>
+*host varchar(255)<br>
+*latitude decimal(8,5)<br>
+*longitude decimal(8,5)<br>
+*country tinyint(3)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==log_minute==
+*user_id bigint(20)<br>
+*count int(11) - Сколько новых транзакций сделал юзер за минуту<br>
+
+==log_minute_invite==
+Не используется<br>
+*invite char(128)<br>
+*count int(11)
+
+==log_pct_votes==
+*log_id bigint(20) <br>
+*time int(10)<br>
+*currency_id tinyint(3)<br>
+*miner_pct int(10)<br>
+*user_pct int(10)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==log_recycle_bin==
+*log_id bigint(20) <br>
+*user_id bigint(20)<br>
+*profile_file_name varchar(64)<br>
+*face_file_name varchar(64)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==log_spots_compatibility==
+*log_id int(11) <br>
+*version double<br>
+*example_spots text<br>
+*compatibility text<br>
+*segments text<br>
+*tolerances text<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id int(11)<br>
+
+==log_time_actualization==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_abuses==
+можно создавать только 1 тр-ю с абузами за 24h<br>
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_for_repaid_fix==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_commission==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_promised_amount==
+Для учета кол-ва запр. на доб. / удал. / изменение promised_amount. Чистим кроном<br>
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_cash_requests==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_change_geolocation==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_holidays==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_message_to_admin==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_mining==
+*user_id bigint(20)<br>
+*time int(11)
+
+==log_time_change_host==
+*user_id bigint(20)<br>
+*time int(11)
+
+==log_time_new_miner==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_new_user==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_node_key==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_primary_key==
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_votes==
+Храним данные за 1 сутки<br>
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_votes_miners==
+Лимиты для повторых запросов, за которые голосуют ноды<br>
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_votes_nodes==
+Голоса от нодов<br>
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_votes_complex==
+Набор голосов из miner_pct/user_pct/max_promised_amount/max_other_currencies/reduction. Валюты тут не учитываются. Важен сам факт комплексного голосования<br>
+*user_id bigint(20)<br>
+*time int(10)
+
+==log_time_user_avatar==
+*user_id bigint(20)
+*time int(10)
+
+==log_time_cf_comments==
+*user_id bigint(20)
+*time int(10)
+
+==log_time_new_cf_project==
+*user_id bigint(20)
+*time int(10)
+
+==log_time_cf_project_data==
+*user_id bigint(20)
+*time int(10)
+
+==log_time_cf_send_dc==
+*user_id bigint(20)
+*time int(10)
+
+==log_transactions==
+Храним данные за сутки, чтобы избежать дублей.<br>
+*hash binary(16)<br>
+*time int(11)<br>
+
+==log_users==
+*log_id bigint(20) <br>
+*public_key_0 varbinary(512)<br>
+*public_key_1 varbinary(512)<br>
+*public_key_2 varbinary(512)<br>
+*referral bigint(20)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==log_variables==
+*log_id int(11) <br>
+*data text<br>
+
+==log_votes==
+Чтобы 1 юзер не смог проголосовать 2 раза за одно и то же<br>
+*user_id bigint(20) - Кто голосует<br>
+*voting_id bigint(20) - За что голосует. Тут может быть id geolocation и пр<br>
+*enum('votes_miners<br>'promised_amount') - Нужно для voting_id<br>
+*del_block_id int(11) - В каком блоке было удаление. Нужно для чистки по крону старых данных и для откатов.<br>
+
+==log_wallets==
+Таблица, где будет браться инфа при откате блока<br>
+*log_id bigint(20) <br>
+*amount decimal(15,2) <Br>
+*amount_backup decimal(15,2) <br>
+*last_update int(11)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20) - Id предыдщуего log_id, который запишем в wallet<br>
+
+==main_lock==
+Полная блокировка на поступление новых блоков/тр-ий<br>
+*lock_time int(10)<br>
+*script_name varchar(100)<br>
+*uniq tinyint(4)<br>
+
+==miners==
+*miner_id int(11) AUTO_INCREMENT  - Если есть забаненные, то на их место становятся новички, т.о. все miner_id будут заняты без пробелов<br>
+*active tinyint(1) - 1 - активен, 0 - забанен<br>
+*log_id int(11) - Без log_id нельзя определить, был ли апдейт в табле miners или же инсерт, т.к. по AUTO_INCREMENT не понять, т.к. обновление может быть в самой последней строке<br>
+
+==log_miners==
+*log_id int(11) <br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id int(11)<br>
+
+==miners_data==
+*user_id int(11)<br>
+*miner_id int(11) - Из таблицы miners<br>
+*reg_time int(11) - Время, когда майнер получил miner_id по итогам голосования. Определеяется один раз и не меняется. Нужно, чтобы не давать новым майнерам генерить тр-ии регистрации новых юзеров и исходящих запросов<br>
+*ban_block_id int(11) - В каком блоке майнер был разжалован в suspended_miner. Нужно для исключения пересечения тр-ий разжалованного майнера и самой тр-ии разжалования<br>
+*enum('miner','user','passive_miner','suspended_miner') DEFAULT 'user'  - Изменения вызывают пересчет TDC в promised_amount<br>
+*node_public_key varbinary(512)<br>
+*face_hash varchar(128) - Хэш фото юзера<br>
+*profile_hash varchar(128)<br>
+*photo_block_id int(11) - Блок, в котором было добавлено фото<br>
+*photo_max_miner_id bigint(20) - Макс. майнер id в момент добавления фото. Это и photo_block_id *нужны для определения 10-и нодов, где лежат фото<br>
+*miners_keepers tinyint(3)  - Скольким майнерам копируем фото юзера. По дефолту = 10<br>
+*face_coords varchar(1024)<br>
+*profile_coords varchar(1024)<br>
+*video_type varchar(100)<br>
+*video_url_id varchar(255) - Если пусто, то видео берем по ID юзера.flv<br>
+*host varchar(255) - адрес хоста или IP, где находится нод майнера<br>
+*latitude decimal(8,5) - Местоположение можно сменить без проблем, но это одновременно ведет запуск голосования у promised_amount по всем валютам, где статус mining или hold<br>
+*longitude decimal(8,5)<br>
+*country tinyint(3)<br>
+*log_id bigint(20)<br>
+
+==my_admin_messages==
+Общение с админом, баг-репорты и пр.<br>
+*id int(11) <br>
+*add_time int(11) - для удаления старых my_pending<br>
+*parent_id int(11)<br>
+*subject varchar(255) - Появляется после расшифровки<br>
+*message text<br>
+*message_type tinyint(1) - 0-баг-репорты<br>
+*message_subtype tinyint(1)<br>
+*encrypted blob<br>
+*decrypted tinyint(1)<br>
+*enum('approved','my_pending') DEFAULT 'my_pending<br>
+*enum('from_admin','to_admin') DEFAULT 'to_admin<br>
+
+==my_promised_amount==
+Просто показываем, какие данные еще не попали в блоки. Те, что уже попали, тут удалены<br>
+*id tinyint(3) <br>
+*add_time int(11) - для удаления старых my_pending<br>
+*amount decimal(13,2)<br>
+*currency_id tinyint(3)<br>
+
+==my_cash_requests==
+*id bigint(20) <br>
+*add_time int(11) - для удаления старых my_pending<br>
+*time int(11)  - Время попадания в блок<br>
+*notification tinyint(1)<br>
+*to_user_id bigint(20)<br>
+*currency_id tinyint(3)<br>
+*amount decimal(13,2)<br>
+*comment text<br>
+*comment_enum('encrypted<br>'decrypted') DEFAULT 'decrypted<br>
+*code varchar(64) - Секретный код, который нужно передать тому, кто отдает фиат<br>
+*hash_code varchar(64)<br>
+*enum('my_pending','pending','approved','rejected') DEFAULT 'my_pending<br>
+*cash_request_id bigint(20)<br>
+
+==my_cf_funding==
+Чтобы автор проекта мог узнать, кому какие товары отправлять<br>
+*id` bigint(20)<br>
+*from_user_id` bigint(20)<br>
+*project_id` bigint(20)<br>
+*amount` decimal(15,2)<br>
+*del_block_id` int(11) - Блок, в котором данная транзакция была отменена<br>
+*time` int(10) - Время, когда транзакцию создал юзер<br>
+*block_id` int(10) - Блок, в котором данная транзакция была запечатана. При откате блока все транзакции с таким block_id будут удалены<br>
+*comment` text <br>
+*comment_status` enum('encrypted','decrypted')<br>
+
+==my_dc_transactions==
+Нужно только для отчетов, которые показываются юзеру<br>
+*id bigint(20) <br>
+*enum('pending','approved') DEFAULT 'approved'  - pending - только при отправки DC с нашего кошелька, т.к. нужно показать юзеру, что запрос принят<br>
+*notification tinyint(1) - Уведомления по sms и email<br>
+*enum('cash_request<br>'from_mining_id<br>'from_repaid<br>'from_user','node_commission<br>'system_commission<br>'referral')<br>
+*type_id bigint(20)<br>
+*to_user_id bigint(20)<br>
+*amount decimal(15,2)<br>
+*commission decimal(15,2)<br>
+*del_block_id int(11)  - Блок, в котором данная транзакция была отменена<br>
+*time int(10)  - Время, когда транзакцию создал юзер<br>
+*block_id int(10)  - Блок, в котором данная транзакция была запечатана. При откате блока все транзакции с таким block_id будут удалены<br>
+*currency_id tinyint(3)<br>
+*comment text - Если это перевод средств между юзерами или это комиссия, то тут будет расшифрованный комментарий<br>
+*comment_enum('encrypted<br>'decrypted') DEFAULT 'decrypted<br>
+
+==my_geolocation==
+*id int(11) <br>
+*latitude decimal(8,5)<br>
+*longitude decimal(8,5)<br>
+*current tinyint(1)<br>
+*current_enum('<br>'approved','my_pending') DEFAULT ''  - Статус нашей заявки сделать данное местоположение текущим. Не путать со статусом всего geolocation<br>
+*enum('approved','rejected','my_pending','pending') DEFAULT 'my_pending<br>
+*geolocation_id bigint(20) - Нужно при смене текущего местоположения<br>
+
+==my_holidays==
+*id smallint(6) <br>
+*add_time int(11) - для удаления старых my_pending<br>
+*start_time int(10)<br>
+*end_time int(10)<br>
+
+==my_keys==
+Ключи для авторизации юзера. Используем крайний<br>
+*id int(11) <br>
+*add_time int(11) - для удаления старых my_pending<br>
+*notification tinyint(1)<br>
+*public_key varbinary(512) - Нужно для поиска в users<br>
+*private_key varchar(3096) - Хранят те, кто не боятся<br>
+*password_hash varchar(64) - Хранят те, кто не боятся<br>
+*enum('my_pending','approved') DEFAULT 'my_pending<br>
+*my_time int(10)  - Время создания записи<br>
+*time int(10)  - Время из блока<br>
+*block_id int(11) - Для откатов и определения крайнего<br>
+
+==my_log==
+Всё, что шлется на мыло, логируется тут<br>
+*id int(11)<br>
+*time int(11)<br>
+*data varchar(1024)<br>
+
+==my_node_keys==
+*id int(11) <br>
+*add_time int(11) - для удаления старых my_pending<br>
+*public_key varbinary(512)<br>
+*private_key varchar(3096)<br>
+*enum('my_pending','approved') DEFAULT 'my_pending<br>
+*my_time int(11) - Время создания записи<br>
+*time bigint(20)<br>
+*block_id int(11)<br>
+
+==my_notifications==
+*name varchar(200)<br>
+*email tinyint(1)<br>
+*sms tinyint(1)<br>
+*sort tinyint(3)<br>
+*important tinyint(1)<br>
+
+==my_complex_votes==
+Нужно только для отсылки уведомлений, что пора голосовать<br>
+*last_voting int(11)  - Время последнего голосования<br>
+*notification tinyint(1) - Уведомление о том, что со времени последнего голоса прошло более 2 недель<br>
+
+==my_votes_reduction==
+Нужно только для отсылки уведомлений, что пора голосовать<br>
+*last_voting int(11)  - Время последнего голосования<br>
+*notification tinyint(1) DEFAULT '0'  - Уведомление о том, что со времени последнего голоса прошло более 2 недель<br>
+
+==my_table==
+*user_id bigint(20)<br>
+*miner_id int(11)<br>
+*enum('bad_key<br>'my_pending','miner','user','passive_miner','suspended_miner') DEFAULT 'my_pending'  - bad_key - это когда юзер зарегался по чужому ключу, который нашел в паблике, либо если указал старый ключ вместо нового<br>
+*race tinyint(1) - Раса. От 1 до 3<br>
+*country tinyint(3)  - Используется только локально для проверки майнеров из нужной страны<br>
+*notification_status tinyint(1) - Уведомления. При смене статуса обнуляется<br>
+*mail_code varchar(100)<br>
+*login_code int(11) - Для подписания при авторизации<br>
+*email varchar(100)<br>
+*notification_email tinyint(1)<br>
+*host varchar(255) - Хост юзера, по которому он доступен извне<br>
+*host_enum('my_pending','approved') DEFAULT 'my_pending<br>
+*geolocation varchar(200) - Текущее местонахождение майнера<br>
+*geolocation_enum('my_pending','approved') DEFAULT 'my_pending<br>
+*location_country tinyint(3)<br>
+*invite char(128)<br>
+*face_coords varchar(1024) - Точки, которые юзер нанес на свое фото<br>
+*node_voting_send_request int(10)  - Когда мы отправили запрос в DC-сеть на присвоение нам статуса \"майнер\"<br>
+*profile_coords varchar(1024) - Точки, которые юзер нанес на свое фото<br>
+*video_url_id varchar(255) - Видео, где показывается лицо юзера<br>
+*video_type varchar(100)<br>
+*lang char(2) - Запоминаем язык для юзера<br>
+*use_smtp tinyint(1)<br>
+*smtp_server varchar(100)<br>
+*smtp_port int(11)<br>
+*smtp_ssl tinyint(1)<br>
+*smtp_auth tinyint(1)<br>
+*smtp_username varchar(100)<br>
+*smtp_password varchar(100)<br>
+*miner_pct_id smallint(5)<br>
+*user_pct_id smallint(5)<br>
+*repaid_pct_id smallint(5)<br>
+*api_token_hash varchar(64)<br>
+*sms_http_get_request varchar(255)<br>
+*notification_sms_http_get_request int(11)<br>
+*show_sign_data tinyint(1) - Если 0, тогда не показываем данные для подписи, если у юзера только один праймари ключ<br>
+*uniq set('1') DEFAULT '1<br>
+
+==new_version==
+Сюда пишется новая версия, которая загружена в public<br>
+*version varchar(50)<br>
+*alert tinyint(1)<br>
+*notification tinyint(1)<br>
+
+==nodes_ban==
+Баним на 1 час тех, кто дает нам данные с ошибками<br>
+*user_id int(11)<br>
+*ban_start int(10)<br>
+*info text<br>
+
+==nodes_connection==
+Ноды, которым шлем данные и от которых принимаем данные<br>
+*host varchar(100)<br>
+*user_id int(11) - Чтобы получать открытый ключ, которым шифруем блоки и тр-ии<br>
+*block_id int(11) - ID блока, который есть у данного нода. Чтобы слать ему только >=<br>
+
+==pct==
+% майнера, юзера. На основе  pct_votes<br>
+*id int(11) <br>
+*time int(10)  - Время блока, в котором были новые %<br>
+*notification tinyint(1)<br>
+*currency_id tinyint(3)<br>
+*miner decimal(13,13)<br>
+*user decimal(13,13)<br>
+*block_id int(10)  - Нужно для откатов<br>
+
+==max_promised_amounts==
+На основе votes_max_promised_amount<br>
+*id int(11) <br>
+*time int(10)  - Время блока, в котором были новые max_promised_amount<br>
+*notification tinyint(1)<br>
+*currency_id tinyint(3)<br>
+*amount int(11)<br>
+*block_id int(10)  - Нужно для откатов<br>
+
+==max_other_currencies_time==
+Время последнего обновления max_other_currencies_time в currency <br>
+*time int(10)<br>
+
+==max_other_currencies==
+На основе votes_max_other_currencies<br>
+*id int(11) <br>
+*time int(10)  - Время блока, в котором были новые max_other_currencies<br>
+*notification tinyint(1)<br>
+*currency_id tinyint(3)<br>
+*count int(11)<br>
+*block_id int(10)  - Нужно для откатов<br>
+
+==reduction==
+Когда была последняя процедура урезания для конкретной валюты. Чтобы отсчитывать 2 недели до следующей<br>
+*id int(11) <br>
+*time int(10)  - Время блока, в котором было произведено уполовинивание<br>
+*notification tinyint(1)<br>
+*currency_id tinyint(3)<br>
+*pct tinyint(2)<br>
+*block_id int(10)  - Нужно для откатов<br>
+
+==votes_miner_pct==
+Голосование за %. Каждые 14 дней пересчет<br>
+*user_id bigint(20)<br>
+*time int(11)  - Нужно только для того, чтобы определять, голосовал юзер или нет. От этого зависит, будет он получать майнерский или юзерский %<br>
+*currency_id tinyint(3)<br>
+*pct  decimal(13,13)<br>
+*log_id bigint(20)<br>
+
+==log_votes_miner_pct==
+*log_id bigint(20) <br>
+*currency_id tinyint(3)<br>
+*time int(11)<br>
+*pct  decimal(13,13)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==votes_user_pct==
+Голосование за %. Каждые 14 дней пересчет<br>
+*user_id bigint(20)<br>
+*currency_id tinyint(3)<br>
+*pct  decimal(13,13)<br>
+*log_id bigint(20)<br>
+
+==log_votes_user_pct==
+*log_id bigint(20) <br>
+*currency_id tinyint(3)<br>
+*pct  decimal(13,13)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+
+==votes_reduction==
+Голосование за сокращение объема монет. Каждые 14 дней пересчет<br>
+*user_id bigint(20)<br>
+*time int(11)  - Учитываются только свежие голоса, т.е. один голос только за одно урезание<br>
+*currency_id tinyint(3)<br>
+*pct tinyint(2)<br>
+*log_id bigint(20)<br>
+
+==log_votes_reduction==
+*log_id bigint(20) <br>
+*time int(11)<br>
+*currency_id tinyint(3)<br>
+*pct tinyint(2)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+ 
+==votes_max_promised_amount==
+Раз в 2 недели на основе этих голосов обновляетя currency.max_promised_amount<br>
+*user_id bigint(20)<br>
+*currency_id tinyint(3)<br>
+*amount  int(11)  - Возможные варианты задаются в скрипте, иначе будут проблемы с поиском варианта-победителя<br>
+*log_id bigint(20)<br>
+
+==log_votes_max_promised_amount==
+*log_id bigint(20) <br>
+*currency_id tinyint(3)<br>
+*amount  int(11)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+ 
+==votes_max_other_currencies==
+Раз в 2 недели на основе этих голосов обновляетя currency.max_other_currencies<br>
+*user_id bigint(20)<br>
+*currency_id tinyint(3)<br>
+*count  int(11)  - Возможные варианты задаются в скрипте, иначе будут проблемы с поиском варианта-победителя<br>
+*log_id bigint(20)<br>
+
+==log_votes_max_other_currencies==
+*log_id bigint(20) <br>
+*currency_id tinyint(3)<br>
+*count  int(11)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id bigint(20)<br>
+ 
+==points==
+Баллы майнеров, по которым решается, получат они майнерские % или юзерские<br>
+*user_id bigint(20)<br>
+*time_start int(11)  - От какого времени отсчитывается 1 месяц<br>
+points int(11) - Баллы, полученные майнером за голосования<br>
+*log_id bigint(20) <br>
+
+==log_points==
+*log_id int(11) <br>
+*time_start int(11)<br>
+*points int(11)<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id int(11)<br>
+
+==points_status==
+Статусы юзеров на основе подсчета points<br>
+*user_id bigint(20)<br>
+*time_start int(11) - Время начала действия статуса. До какого времени действует данный статус, определяем простым добавлением в массив времени, которое будет через 30 дней<br>
+*enum('user','miner') DEFAULT 'user',
+*block_id int(11) - Нужно для удобного отката'
+
+==queue_blocks==
+Блоки, которые мы должны забрать у указанных нодов<br>
+*head_hash binary(32)<br>
+*hash binary(32)<br>
+*user_id int(10)<br>
+*block_id int(11)<br>
+
+==queue_testblock==
+Очередь на фронтальную проверку соревнующихся блоков<br>
+*head_hash binary(32) - Хэш от заголовка блока (user_id,block_id,prev_head_hash)<br>
+*data longblob<br>
+
+==queue_tx==
+Тр-ии, которые мы должны проверить<br>
+*hash binary(16) - md5 от тр-ии<br>
+*high_rate tinyint(1) DEFAULT '0'  - Если 1, значит это админская тр-ия<br>
+*data longblob<br>
+*_tmp_node_user_id VARCHAR(255)
+
+==recycle_bin==
+*user_id bigint(20)<br>
+*profile_file_name varchar(64)<br>
+*face_file_name varchar(64)<br>
+*log_id bigint(20)<br>
+
+==spots_compatibility==
+Совместимость текущей версии точек с предыдущими<br>
+*version int(11) <br>
+*example_spots text - Точки, которые наносим на 2 фото-примера (анфас и профиль)<br>
+*compatibility text - С какими версиями совместимо<br>
+*segments text - Нужно для составления отрезков в new_miner()<br>
+*tolerances text - Допустимые расхождения между точками при поиске фото-дублей<br>
+*log_id int(11)<br>
+
+==testblock==
+Нужно на этапе соревнования, у кого меньше хэш<br>
+*block_id int(11) - ID тестируемого блока<br>
+*time int(10)  - Время, когда блок попал сюда<br>
+*level tinyint(4) - Пишем сюда для использования при формировании заголовка<br>
+*user_id int(11) - По id вычисляем хэш шапки<br>
+*header_hash binary(32) - Хэш шапки: им меряемся, у кого меньше - тот круче. Хэш генерим у себя при получении данных блока<br>
+*signature blob - Подпись блока юзером, чей минимальный хэш шапки мы приняли<br>
+*mrkl_root binary(32) - Хэш тр-ий. Чтобы каждый раз не проверять те же самые данные, просто сравниваем хэши<br>
+*enum('active<br>'pending') DEFAULT 'active'  - Указание скрипту testblock_disseminator.php<br>
+*uniq tinyint(1)<br>
+
+==testblock_lock==
+*lock_time int(10)<br>
+*script_name varchar(30)<br>
+*uniq tinyint(4)<br>
+
+==transactions==
+Все незанесенные в блок тр-ии, которые у нас есть<br>
+*hash binary(16) - Все хэши из этой таблы шлем тому, у кого хотим получить блок (т.е. недостающие тр-ии для составления блока)<br>
+*data longblob - Само тело тр-ии<br>
+*verified tinyint(1) DEFAULT '1'  - Оставшиеся после прихода нового блока тр-ии отмечаются как \"непроверенные\", и их нужно проверять по новой<br>
+*used tinyint(1) - После того, как попадают в блок, ставим 1, а те, у которых уже стояло 1, - удаляем<br>
+*high_rate tinyint(1) - 1 - админские, 0 - другие<br>
+*for_self_use tinyint(1) - для new_pct(pct_generator.php), т.к. эта тр-ия валидна только вместе с блоком, который сгенерил тот, кто сгенерил эту тр-ию<br>
+*type tinyint(4) - Тип тр-ии. Нужно для недопущения попадания в блок 2-х тр-ий одного типа от одного юзера<br>
+*user_id tinyint(4) - Нужно для недопущения попадания в блок 2-х тр-ий одного типа от одного юзера<br>
+*third_var int(11) - Для исключения пересечения в одном блоке удаления обещанной суммы и запроса на её обмен на DC. И для исключения голосования за один и тот же объект одним и тем же юзеров в одном блоке<br>
+*counter tinyint(3) - Чтобы избежать зацикливания при проверке тр-ии: verified=1, новый блок, verified=0. При достижении 10-и удаляем тр-ию <br>
+*sent tinyint(1) - Была отправлена нодам, указанным в nodes_connections<br>
+
+==transactions_testblock==
+Тр-ии, которые используются в текущем testblock<br>
+*id int(11) AUTO_INCREMENT  - Порядок следования очень важен<br>
+*hash binary(16) - md5 для обмена только недостающими тр-ми<br>
+*data longblob<br>
+*type tinyint(4) - Тип тр-ии. Нужно для недопущения попадания в блок 2-х тр-ий одного типа от одного юзера<br>
+*user_id tinyint(4) - Нужно для недопущения попадания в блок 2-х тр-ий одного типа от одного юзера<br>
+*third_var int(11) - Для исключения пересечения в одном блоке удаления обещанной суммы и запроса на её обмен на DC. И для исключения голосования за один и тот же объект одним и тем же юзеров в одном блоке<br>
+
+==log_commission==
+Каждый майнер определяет, какая комиссия с тр-ий будет доставаться ему, если он будет генерить блок<br>
+*log_id bigint(20) <br>
+*commission text<br>
+*block_id int(11) - В каком блоке было занесено. Нужно для удаления старых данных<br>
+*prev_log_id int(11)<br>
+
+==commission==
+Каждый майнер определяет, какая комиссия с тр-ий будет доставаться ему, если он будет генерить блок<br>
+*user_id bigint(20)<br>
+*commission text - Комиссии по всем валютам в json. Если какой-то валюты нет в списке, то комиссия будет равна нулю. currency_id, %, мин., макс.<br>
+*log_id int(11)<br>
+
+==my_commission==
+Каждый майнер определяет, какая комиссия с тр-ий будет доставаться ему, если он будет генерить блок<br>
+*currency_id int(11)<br>
+*pct float<br>
+*min float<br>
+*max float
+
+==users==
+В этой таблице содержатся публичные ключи всех [[Анонимный_пользователь|пользователей]] и [[майнер|майнеров]].
+*user_id bigint(20) AUTO_INCREMENT  - На него будут слаться деньги<br>
+*public_key_0 varbinary(512) - Открытый ключ, которым проверяются все транзакции от юзера<br>
+*public_key_1 varbinary(512) - 2-й ключ, если есть<br>
+*public_key_2 varbinary(512) - 3-й ключ, если есть<br>
+*referral bigint(20) - Тот, кто зарегал данного юзера и теперь получает с него рефские<br>
+*log_id bigint(20)<br>
+
+==variables==
+*name varchar(35)<br>
+*value text<br>
+*comment varchar(255)<br>
+
+==votes_miners==
+Отделено от miners_data, чтобы голоса шли точно за свежие данные<br>
+*id bigint(20) <br>
+*enum('node_voting<br>'user_voting')<br>
+*user_id bigint(20)  - За кого голосуем<br>
+*votes_start_time int(10)<br>
+*votes_0 int(11)<br>
+*votes_1 int(11)<br>
+*votes_end tinyint(1)<br>
+*end_block_id bigint(20)  - В каком блоке мы выставили принудительное end для node<br>
+*cron_checked_time int(11) - По крону проверили, не нужно ли нам скачать фотки юзера к себе на сервер<br>
+
+==votes_referral==
+Голосование за рефские %. Каждые 14 дней пересчет<br>
+*user_id bigint(20)<br>
+*first tinyint(2)<br>
+*second tinyint(2)<br>
+*third tinyint(2)<br>
+*log_id bigint(20)<br>
+
+==log_votes_referral==
+*log_id bigint(20) <br>
+*user_id bigint(20)<br>
+*first tinyint(2)<br>
+*second tinyint(2)<br>
+*third tinyint(2)<br>
+*block_id int(11)<br>
+*prev_log_id int(10)<br>
+
+==referral==
+*first tinyint(2)<br>
+*second tinyint(2)<br>
+*third tinyint(2)<br>
+*log_id int(11)
+
+==log_referral==
+*log_id bigint(20) <br>
+*first tinyint(2)<br>
+*second tinyint(2)<br>
+*third tinyint(2)<br>
+*block_id int(11)<br>
+*prev_log_id int(10)<br>
+
+==install==
+Используется только в момент установки<br>
+*progress varchar(10) - На каком шаге остановились
+
+==wallets==
+У кого сколько какой валюты<br>
+*user_id bigint(20) <br>
+*currency_id tinyint(3)<br>
+*amount decimal(15,2)<br>
+*amount_backup decimal(15,2)  - Может неравномерно обнуляться из-за обработки, а затем - отката new_reduction()<br>
+*last_update int(11) - Время последнего пересчета суммы с учетом % из miner_pct<br>
+*log_id bigint(20) - ID log_wallets, откуда будем брать данные при откате на 1 блок. 0 - значит при откате нужно удалить строку<br>
+
+==wallets_buffer==
+Суммируем все списания, которые еще не в блоке<br>
+*hash binary(32) - Хэш транзакции. Нужно для удаления данных из буфера после того, как транзакция была обработана в блоке либо аннулирована из-за ошибок при повторной проверке<br>
+*del_block_id bigint(20) - Т.к. удалять нельзя из-за возможного отката блока, приходится делать *delete=1, а через сутки - чистить<br>
+*user_id bigint(20)<br>
+*currency_id tinyint(3)<br>
+*amount decimal(15,2)<br>
+*block_id bigint(20) - Может быть = 0. Номер блока, в котором была занесена запись. Если блок в процессе фронт. проверки окажется невалидным, то просто удалим все данные по block_id<br>
+
+==forex_orders==
+*id bigint(20) <br>
+*user_id bigint(20) - Чей ордер<br>
+*sell_currency_id tinyint(3) - Что продается<br>
+*sell_rate decimal(20,10) - По какому курсу к buy_currency_id<br>
+*amount decimal(15,2)  - Сколько осталось на данном ордере<br>
+*buy_currency_id int(10) - Какая валюта нужна<br>
+*commission decimal(15,2)  - Какую отдали комиссию ноду-генератору<br>
+*empty_block_id bigint(20) - Если ордер опустошили, то тут будет номер блока. Чтобы потом удалить старые записи<br>
+*del_block_id bigint(20) - Если юзер решил удалить ордер, то тут будет номер блока<br>
+
+==log_forex_orders==
+Все ордеры, которые были затронуты в результате тр-ии<br>
+*id bigint(20) <br>
+*main_id bigint(20) - ID из log_forex_orders_main. Для откатов<br>
+*order_id bigint(20)  - Какой ордер был задействован. Для откатов<br>
+*amount decimal(15,2)  - Какая сумма была вычтена из ордера<br>
+*to_user_id bigint(20)  - Какому юзеру было начислено amount <br>
+*new tinyint(3)  - Если 1, то был создан новый  ордер. При 1 amount не указывается, т.к. при откате будет просто удалена запись из forex_orders<br>
+*block_id bigint(20) - Для откатов<br>
+
+==log_forex_orders_main==
+Каждый ордер пишется сюда. При откате любого ордера просто берем последнюю строку отсюда<br>
+*id bigint(20) <br>
+*block_id bigint(20) - Чтобы можно было понять, какие данные можно смело удалять из-за их давности<br>
+
+==log_time_money_orders==
+В один блок не должно попасть более чем 10 тр-ий перевода средств или создания forex-ордеров на суммы менее эквивалента 0.05-0.1$ по текущему курсу<br>
+*tx_hash binary(16)   - По этому хэшу отмечается, что данная тр-ия попала в блок, и ставится *del_block_id<br>
+*user_id bigint(20)<br>
+*del_block_id bigint(20) - block_id сюда пишется в тот момент, когда тр-ия попала в блок и уже не используется для фронтальной проверки. Нужно, чтобы можно было понять, какие данные можно смело удалять из-за их давности<br>
+
+==_my_admin_messages==
+Эта табла видна только админу<br>
+*id bigint(20) <br>
+*add_time int(11) - для удаления старых my_pending<br>
+*user_int_message_id int(11) - ID сообщения, которое присылает юзер<br>
+*parent_user_int_message_id int(11) - Parent_id, который присылает юзер<br>
+*user_id bigint(20)<br>
+*enum('from_user','to_user')<br>
+*subject varchar(255)<br>
+*encrypted blob<br>
+*decrypted tinyint(1)<br>
+*message text<br>
+*message_type tinyint(1)<br>
+*message_subtype tinyint(1)<br>
+*enum('my_pending','approved') DEFAULT 'my_pending<br>
+*close tinyint(1) - Вопрос закрыли, чтобы больше не маячил<br>
+
+==my_comments==
+Чтобы было проще понять причину отказов<br>
+*enum('miner','promised_amount')<br>
+*vote_id int(11)<br>
+*comment varchar(255)
+
+==authorization==
+*hash binary(16)<br>
+*data varchar(20)<br>
+
+==community==
+Если не пусто, то работаем в режиме пула<br>
+*user_id int(11)<br>
+
+==backup_community==
+*uniq enum('1') DEFAULT '1<br>
+*data text<br>
+
+==payment_systems==
+Для тех, кто не хочет встречаться для обмена кода на наличные<br>
+*id bigint(20) <br>
+*name varchar(255)<br>
+
+==config==
+*php_path varchar(255) - Нужно для запуска демонов<br>
+*my_block_id int(11) - Параллельно с info_block пишем и сюда. Нужно при обнулении рабочих таблиц, чтобы знать, до какого блока не трогаем таблы my_<br>
+*local_gate_ip varchar(255) - Если тут не пусто, то connector.php будет неактивным, а ip для disseminator.php будет браться тут. Нужно для защищенного режима<br>
+*static_node_user_id int(11) - Все исходящие тр-ии будут подписаны публичным ключом этой ноды. Нужно для защищенного режима<br>
+*in_connections_ip_limit int(11) - Кол-во запросов от 1 ip за минуту<br>
+*in_connections int(11) - Кол-во нодов и просто юзеров, от кого принимаем данные. Считаем кол-во ip за 1 минуту<br>
+*out_connections int(11) - Кол-во нодов, кому шлем данные<br>
+*bad_blocks text - Номера и sign плохих блоков. Нужно, чтобы не подцепить более длинную, но глючную цепочку блоков<br>
+*pool_max_users int(11) DEFAULT '100<br>
+*pool_admin_user_id  int(11)
+
+
+== См. также ==
+* [[Транзакции]]
+* [[Блок]]
+* [[Block chain]]
+* [[Майнер, генерирующий блок]]
