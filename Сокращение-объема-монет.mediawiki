@@ -1,0 +1,39 @@
+Если общий объем [[обещанная сумма|обещанных сумм]] стал меньше объема Dcoin какой-либо валюты или [[майнер|майнеры]] проголосовали за уменьшение объема монет, то все [[node|ноды]] становятся готовы принять транзакцию [[Транзакции#new_reduction|new_reductuon]]. И как только она попадает в очередной [[блок]], во всех локальных базах данных [[node|нодов]] происходит вызов следующих sql-запросов 
+<pre>
+UPDATE `wallets` 
+SET `amount` = `amount`*{$k} 
+WHERE `currency_id` = {$currency_id}
+</pre> и 
+<pre>UPDATE `promised_amount` 
+SET tdc_amount` = `tdc_amount`*{$k} 
+WHERE `currency_id` = {$currency_id} 
+</pre> где $k = (100 - $pct) / 100;
+
+==Автоматический запуск==
+Если объем обещанных сумм становится меньше объема Dcoin какой-либо валюты, тогда вызывается [[Транзакции#new_reduction|new_reductuon]] с 10% для данной валюты. При этом, если через 2-е суток ситуация не изменится, то произойдет новое сокращение на 10%, и так до тех пор, пока объем обещанных сумм не станет больше объема Dcoin.<br>
+Запрос для определения объема Dcoin: 
+<pre>
+SELECT SUM(`tdc_amount`) + (SELECT SUM(`amount`) FROM `wallets` WHERE `currency_id` = {$currency}) 
+FROM `promised_amount` 
+WHERE `currency_id` = {$currency}
+</pre>
+Запрос для определения объема обещанных сумм: 
+<pre>
+SELECT  sum(`amount`)
+FROM `promised_amount`
+WHERE `status` = 'mining' AND
+      `del_block_id` = 0 AND
+      `del_mining_block_id` = 0 AND
+      `currency_id` = {$currency} AND
+     (`cash_request_out_time` = 0 OR `cash_request_out_time` > ".(time() - $this->variables['cash_request_time']).")
+</pre>
+В кабинете в "Остальное"->"Статистика" можно увидеть общий объем Dcoin и объем обещанных сумм.
+
+==Запуск по результатам голосования==
+Если 50% всех майнеров, у которых в обещанных суммах добавлена данная валюта, проголосуют за сокращение её объема, тогда будет сгенерирована тр-ия [[Транзакции#new_reduction|new_reductuon]], в которой будет указан тот %, за который проголосует большинство. Кол-во голосов хранится в таблице [[Описание_таблиц#votes_reduction|votes_reduction]]
+
+
+
+== См. также ==
+* [[Dcoin_FAQ#Кто и как определяет скорость эмиссии DC?|Кто и как определяет скорость эмиссии DC?]]
+
