@@ -3,7 +3,7 @@
 | scope="col" style="width: 250px;vertical-align: top;" |
 
 '''О Dcoin'''
-* [[Dcoin|Что такое Dcoin?]]
+* [[Что такое Dcoin?]]
 * [[Dcoin FAQ|Частые вопросы по Dcoin (FAQ)]]
 * [http://dcoinforum.org/ Форум]
 
@@ -35,7 +35,7 @@
 | scope="col" style="width: 250px;vertical-align: top;" |
 
 '''Технические подробности'''
-* [[Block chain]]
+* [[Блокчейн]]
 * [[Описание таблиц]]
 * [[Блок]]
 * [[Транзакции]]
