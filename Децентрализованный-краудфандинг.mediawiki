@@ -30,4 +30,3 @@
 Комментарии могут писать только те, кто профинансировал проект, либо автор проекта. Удалять комментарии нельзя. <br><br>
 <img src="http://habrastorage.org/files/85f/a06/fee/85fa06feedc24d31b598d057bedef6ea.png" width="1000">
 
-[[en:Decentralized crownfunding]]
