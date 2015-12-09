@@ -1,12 +1,10 @@
-{|cellpadding="2" style="background-color: inherit;"
+{|
 |-
-| scope="col" style="width: 250px;vertical-align: top;" |
-
+|  |
 '''О Dcoin'''
 * [[Что такое Dcoin?]]
 * [[Dcoin FAQ|Частые вопросы по Dcoin (FAQ)]]
 * [http://dcoinforum.org/ Форум]
-
 
 '''Как это работает?'''
 * [[Биржи]]
@@ -16,7 +14,7 @@
 * [[Прием Dcoin на сайте]]
 * [[Арбитраж]]
 <br><br><br>
-| scope="col" style="width: 250px;vertical-align: top;" |
+|  |
 '''Как это работает?'''
 * [[Анонимный пользователь]]
 * [[Майнер]]
@@ -32,7 +30,7 @@
 * [[Админ]]
 * [[Приватный-ключ|Приватный ключ]]
 
-| scope="col" style="width: 250px;vertical-align: top;" |
+|  |
 
 '''Технические подробности'''
 * [[Блокчейн]]
