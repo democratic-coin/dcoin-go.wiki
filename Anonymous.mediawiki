@@ -1,0 +1,13 @@
+There are users and miners in Dcoin. [[Miner]] can [[Transactions#new_user|register]] a new user. Dcoin users are anonymous. There are no limits on volume of funds, stored or transferred. It is impossible to block the user account.<br>
+User can [[private key|sign]] and send the following types of transactions to the DC-network:
+
+* [[Transactions#new_forex_order | new_forex_order]]
+* [[Transactions#del_forex_order | del_forex_order]]
+* [[Transactions#send_dc | send_dc]]
+* [[Transactions#change_primary_key | change_primary_key]]
+* [[Transactions#abuses | abuses]]
+* [[Transactions#message_to_admin | message_to_admin]]
+
+==See also==
+* [[Miner]]
+
