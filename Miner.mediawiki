@@ -1,0 +1,39 @@
+'''Miner''' is a user verified by other miners. Each miner has his own node, which is a part of the DC-network.<br>
+Miner can [[private key|sign]] and send the following types of transactions in the DC-network:
+* [[Transactions#votes_promised_amount | votes_promised_amount]]
+* [[Transactions#votes_node_new_miner | votes_node_new_miner]]
+* [[Transactions#votes_miner | votes_miner]]
+* [[Transactions#new_user | new_user]]
+* [[Transactions#new_promised_amount | new_promised_amount]]
+* [[Transactions#change_promised_amount | change_promised_amount]]
+* [[Transactions#new_forex_order | new_forex_order]]
+* [[Transactions#del_forex_order | del_forex_order]]
+* [[Transactions#change_geolocation | change_geolocation]]
+* [[Transactions#del_promised_amount | del_promised_amount]]
+* [[Transactions#send_dc | send_dc]]
+* [[Transactions#cash_request_out | cash_request_out]]
+* [[Transactions#cash_request_in | cash_request_in]]
+* [[Transactions#votes_complex | votes_complex]]
+* [[Transactions#change_primary_key | change_primary_key]]
+* [[Transactions#change_node_key | change_node_key]]
+* [[Transactions#for_repaid_fix | for_repaid_fix]]
+* [[Transactions#new_holidays | new_holidays]]
+* [[Transactions#actualization_promised_amounts | actualization_promised_amounts]]
+* [[Transactions#mining | mining]]
+* [[Transactions#new_miner_update | new_miner_update]]
+* [[Transactions#message_to_admin | message_to_admin]]
+* [[Transactions#change_host | change_host]]
+* [[Transactions#change_commission | change_commission]]
+
+= How to Become a Miner =
+[[Anonymous|User]] can send a [[Transactions#new_miner | new_miner]] transaction to the DC-network, in which he proclaims his intention to become a miner. Shall other miners approve such a decision by sending their [[Transactions#votes_miner | votes]] to the DC-network, user becomes a miner.
+To become a miner, one needs to make a video and take two photos<br>
+<br> 
+Photo and video are required so that one person could not create multiple accounts in Dcoin. After sending the [[Transactions#new_miner | new_miner]]  transaction, photo is copied to 10 random nodes and stored there permanently. Video is only needed to match the face on photos and on the video. But it is stored in the [https://github.com/c-darwin/dcoin_miners archive] for good measure. Anyone can collect similar archive – to do so simply parse the [[Description for tables#miners_data | miners_data]] table and store data on your hard drive.
+
+==See also==
+* [[Dcoin_FAQ#Why_is_it_Impossible_to_Fake_a_Video.3F|Why is it Impossible to Fake a Video?]]
+* [[Anonymous]]
+* [[Points]]
+
+
