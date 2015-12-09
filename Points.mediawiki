@@ -1,0 +1,5 @@
+In order for coins on [[promised amount|promised amounts]] to grow with miner’s percentage rather than with user’s it is necessary to complete verification tasks on other [[miner|miners]] and to vote for percentage once every 2 weeks. Number of points shall exceed the number of points total for all miners per month. divided by the number of miners multiplied by 0.3. Recalculation takes place one a month, points are nullified and a new status is granted.
+
+==See also==
+* [[Promised amount]]
+* [[Miner]]
