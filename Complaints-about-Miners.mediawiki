@@ -1,0 +1,5 @@
+Any [[Anonymous|user]] or [[miner]] may send the [[Transactions#abuses|abuses]] transaction, which contains a complaint about any miner. All complaints are stored in the [[Description for tables#abuses|abuses]] table.
+
+== See also ==
+* [[Miner]]
+
