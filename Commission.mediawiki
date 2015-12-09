@@ -1,0 +1,8 @@
+Each miner individually [[Transactions#change_commission | determines the commission fee]] that he wants to receive for adding a funds [[transactions#send_dc|transfer]] or currency exchange order transaction to the [[block]] that [[Block Generating Miner|he generates]].
+
+
+==See also==
+* [[Block]]
+* [[Miner]]
+* [[Anonymous]]
+
