@@ -1,0 +1,11 @@
+Block chain - is the public base of all the [[Transactions | Transaction]], ever accomplished inside the Dcoin system. Using this base every user have an opportunity to get the information about all the Dcoin operations.
+
+==Principle of composing==
+Every [[block]] contains hash of the previous one. This is how block chain,which descended from the 1st Dcoin block chain to the last block found in the system creates. Edition of the information of block chain, which’s been being in the chain for a long time is almost impossible, because the violator has to control 51%  of the [[Miner | miners]]’ private keys for edition.
+
+
+==See also==
+* [[Transactions]]
+* [[Block]]
+* [[Miner generating unit]]
+
