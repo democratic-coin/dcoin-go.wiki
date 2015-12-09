@@ -1,0 +1,7 @@
+'''Node''' is a computer with [https://github.com/c-darwin/dcoin Dcoin] installed that can accept [[transactions]] and [[block|blocks]] from other nodes, [[Block Generating Miner|generate new blocks]] and add them to the [[block chain]]. Every [[miner]] shall either have his own node or be attached to one of the [[pool|pools]]. 
+
+== See also ==
+* [[Miner]]
+* [[Pool]]
+* [[Block chain]]
+* [[Block]]
