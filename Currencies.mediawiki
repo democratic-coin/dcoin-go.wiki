@@ -1,0 +1,163 @@
+{| class="wikitable"
+|-
+! ID !! Name !! Full name
+|-
+| 21 || DDZD || Algerian Dinar
+|-
+| 3 || DAOA || Angolan Kwanza
+|-
+| 4 || DARS || Argentine Peso
+|-
+| 5 || DAUD || Australian Dollar
+|-
+| 6 || DAZN || Azerbaijani manat
+|-
+| 7 || DBDT || Bangladeshi Taka
+|-
+| 11 || DBYR || Belarusian Ruble
+|-
+| 78 || DBTC || Bitcoin
+|-
+| 9 || DBOB || Bolivian Boliviano
+|-
+| 10 || DBRL || Brazilian Real
+|-
+| 24 || DGBP || British Pound
+|-
+| 8 || DBGN || Bulgarian Lev
+|-
+| 12 || DCAD || Canadian Dollar
+|-
+| 14 || DCLP || Chilean Peso
+|-
+| 15 || DCNY || Chinese Yuan Renminbi
+|-
+| 16 || DCOP || Colombian Peso
+|-
+| 17 || DCRC || Costa Rican Colon
+|-
+| 29 || DHRK || Croatian Kuna
+|-
+| 18 || DCZK || Czech Koruna
+|-
+| 19 || DDKK || Danish Krone
+|-
+| 20 || DDOP || Dominican Peso
+|-
+| 22 || DEGP || Egyptian Pound
+|-
+| 2 || DAED || Emirati Dirham
+|-
+| 23 || DEUR || Euro
+|-
+| 25 || DGEL || Georgian Lari
+|-
+| 26 || DGHS || Ghanaian Cedi
+|-
+| 27 || DGTQ || Guatemalan Quetzal
+|-
+| 28 || DHKD || Hong Kong Dollar
+|-
+| 30 || DHUF || Hungarian Forint
+|-
+| 33 || DINR || Indian Rupee
+|-
+| 31 || DIDR || Indonesian Rupiah
+|-
+| 35 || DIRR || Iranian Rial
+|-
+| 34 || DIQD || Iraqi Dinar
+|-
+| 32 || DILS || Israeli Shekel
+|-
+| 37 || DJPY || Japanese Yen
+|-
+| 36 || DJOD || Jordanian Dinar
+|-
+| 41 || DKZT || Kazakhstani Tenge
+|-
+| 38 || DKES || Kenyan Shilling
+|-
+| 40 || DKWD || Kuwaiti Dinar
+|-
+| 42 || DLBP || Lebanese Pound
+|-
+| 79 || DLTC || Litecoin
+|-
+| 46 || DMYR || Malaysian Ringgit
+|-
+| 45 || DMXN || Mexican Peso
+|-
+| 44 || DMAD || Moroccan Dirham
+|-
+| 49 || DNPR || Nepalese Rupee
+|-
+| 50 || DNZD || New Zealand Dollar
+|-
+| 47 || DNGN || Nigerian Naira
+|-
+| 48 || DNOK || Norwegian Krone
+|-
+| 53 || DPKR || Pakistani Rupee
+|-
+| 51 || DPEN || Peruvian Nuevo Sol
+|-
+| 52 || DPHP || Philippine Peso
+|-
+| 54 || DPLN || Polish Zloty
+|-
+| 55 || DQAR || Qatari Riyal
+|-
+| 56 || DRON || Romanian New Leu
+|-
+| 58 || DRUB || Russian Ruble
+|-
+| 63 || DSVC || Salvadoran Colon
+|-
+| 59 || DSAR || Saudi Arabian Riyal
+|-
+| 57 || DRSD || Serbian Dinar
+|-
+| 62 || DSGD || Singapore Dollar
+|-
+| 77 || DZAR || South African Rand
+|-
+| 39 || DKRW || South Korean Won
+|-
+| 43 || DLKR || Sri Lankan Rupee
+|-
+| 60 || DSDG || Sudanese Pound
+|-
+| 61 || DSEK || Swedish Krona
+|-
+| 13 || DCHF || Swiss Franc
+|-
+| 64 || DSYP || Syrian Pound
+|-
+| 68 || DTWD || Taiwan New Dollar
+|-
+| 69 || DTZS || Tanzanian Shilling
+|-
+| 65 || DTHB || Thai Baht
+|-
+| 66 || DTND || Tunisian Dinar
+|-
+| 67 || DTRY || Turkish Lira
+|-
+| 71 || DUGX || Ugandan Shilling
+|-
+| 70 || DUAH || Ukrainian Hryvna
+|-
+| 72 || DUSD || US Dollar
+|-
+| 73 || DUZS || Uzbekistani Som
+|-
+| 74 || DVEF || Venezuelan Bolivar
+|-
+| 75 || DVND || Vietnamese Dong
+|-
+| 1 || [[DWOC]] || World Currency
+|-
+| 76 || DYER || Yemeni Rial
+|}
+
