@@ -1,0 +1,60 @@
+== notifications ==
+Sends notifications to e-mail and cellphone (if SMS-gate is specified). Uses settings from “Settings” -> “SMS and e-mail notifications” for sending. 
+
+== connector ==
+Fills [[Description for tables#nodes_connection|the nodes_connection]] table with live hosts from [[Description for tables#miners_data|miners_data]] . On first launch uses data from the “nodes.inc” file. 
+
+== disseminator ==
+Sends block and transaction hashes to everyone in the nodes_connection.
+
+== queue_parser_testblock ==
+Parses and distributes data from [[Description for tables#queue_testblock|queue_testblock]].
+
+== queue_parser_tx ==
+Acquires transactions from [[Description for tables#queue_tx|queue_tx]] and [[Description for tables#transactions|transactions]] (if verified=0 and used=0) 
+
+== queue_parser_blocks ==
+Acquires and processes blocks from [[Description for tables#queue_blocks|queue_blocks]].
+
+== blocks_collection ==
+Collects blocks from other nodes if they have the more recent blocks.
+
+== node_voting ==
+If miner_id is in the list of those who shall download the photo of a new miner, downloads and verifies hashes from downloaded files. If hashes match those specified in  [[Description for tables#miners_data|the miners_data]], generates a [[Transactions#votes_node_new_miner|transaction]] with a “yes” vote, if they don’t – with a “no” vote. 
+
+== testblock_generator ==
+Generates a block if the number is up.
+
+== testblock_is_ready ==
+Awaits the completion of [[Block Generating Miner|the contest between nodes]] for the smaller hash. When latency period expires, distributes the acquired block to tables and sends it to other nodes.
+
+== testblock_disseminator ==
+Monitors the [[Description for tables#testblock|testblock]] table, and shall it notice status=active, it sends the block strictly to those on the same [[Block_generating_miner|level]. 
+
+== pct_generator ==
+Every 2 weeks collects data from [[Description for tables#votes_miner_pct|votes_miner_pct]], [[Description for tables#votes_user_pct|votes_user_pct]] and [[Description for tables#votes_referral|votes_referral]] creates a [[Transactions#new_pct|transaction]], which fall into the block only if the node would generator unit.
+
+== reduction_generator ==
+Collects data from [[Description for tables#votes_miner_pct|votes_reduction]] every 2 weeks and creates a [[Transactions#new_reduction|transaction]], which is only added to the block if the node is a block generator. 
+
+== max_promised_amount_generator ==
+Collects data from [[Description for tables#votes_max_promised_amount|votes_max_promised_amount]] and creates a [[Transactions#new_max_promised_amounts|transaction]], which is only added to the block if the node is a block generator.
+
+== max_other_currencies_generator ==
+Collects data from [[Description for tables#votes_max_other_currencies|votes_max_other_currencies]] and creates a [[Transactions#new_max_other_currencies|transaction]], which is only added to the block if the node is a block generator.
+
+== clear ==
+Clears tables from old data, which certainly won’t be needed.
+
+== cleaning_db ==
+If a computer was rebooted unexpectedly and there is a note in the main_lock table, there is a possibility of a break occurrence during the data recording from the block, therefore all blocks starting from the 1st need to be rebuilt.
+
+[[Category: Technical details]]
+
+==See also==
+* [[Transactions]]
+* [[Block]]
+* [[Block chain]]
+* [[Block Generating Miner]]
+
+[[ru:Демоны]]
