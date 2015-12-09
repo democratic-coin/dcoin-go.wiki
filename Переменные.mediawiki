@@ -225,7 +225,7 @@
 Текущее значение: 30 
 
 ==rollback_blocks_2==
-На сколько блоков в прошлое допустим откат, если идет сбор блоков через [[Демоны#blocks_collection.php|blocks_collection.php]]<br>
+На сколько блоков в прошлое допустим откат, если идет сбор блоков через [[Демоны#blocks_collection|blocks_collection]]<br>
 Текущее значение: 1440 
 
 ==system_commission==
