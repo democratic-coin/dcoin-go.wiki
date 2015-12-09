@@ -288,7 +288,7 @@ If not passed miner_newbie_time since registering a new miner, he can not send i
 Current value: 3600
 
 
-==See also==
+=== See also ===
 * [[Transactions]]
 * [[Block]]
 * [[Block chain]]
