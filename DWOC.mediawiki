@@ -1,0 +1,1 @@
+DWOC appear for all [[miner|miners]] after the verification of their first [[promised amount]]. Unlike other currencies, dWOC cannot be exchanged for cash, because the cash equivalent of WOC doesn’t exist. DWOC volume grows similarly to the DC volume of any currency in Dcoin.
