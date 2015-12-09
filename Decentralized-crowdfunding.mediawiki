@@ -7,16 +7,16 @@
 
 ==Adding New Product==
 New project launch is very simple. You just need to fill in a simple form.<br><br>
-<img src="http://en.dcoinwiki.com/images/en-crowd_new.png" width="1000"><br><br>
+<img src="http://dcoin.club/wiki-files/en-crowd_new.png" width="1000"><br><br>
 Few minutes after sending to the DC-network, as soon as the transaction is added to the block, your project becomes available for financing and ready to accept coins.
 
 ==Adding Project Description==
 It is possible to add up to 10 descriptions in different languages. Descriptions can only be added as URL images. It is necessary to shift responsibility for content from non-moderated nodes onto hosting where an image is located, as well as to save the space in the node database.<Br><br>
-<img src="http://en.dcoinwiki.com/images/en-crowd_new_descr.png" width="1000">
+<img src="hhttp://dcoin.club/wiki-files/en-crowd_new_descr.png" width="1000">
 
 ==Sending Coins to the Crowdfunding Project==
 To finance any project you simply need to click “Finance”, which results in opening of the following form:<br><br>
-<img src="http://en.dcoinwiki.com/images/en-crowd_send.png" width="1000">
+<img src="http://dcoin.club/wiki-files/en-crowd_send.png" width="1000">
 
 ==Financing Cancellation==
 If you changed your mind, you can get your coins back before the project is completed. You simply need to click “cancel” in the list of operations under your account.
@@ -29,5 +29,5 @@ Project category can be changed at any time.
 
 ==Comments==
 Comments can only be posted by those who financed the project, or by the project author. It is impossible to delete comments.<br><br>
-<img src="http://en.dcoinwiki.com/images/en-crowd_comment.png" width="1000">
+<img src="http://dcoin.club/wiki-files/en-crowd_comment.png" width="1000">
 
