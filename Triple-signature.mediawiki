@@ -1,0 +1,5 @@
+Up to [[private key|3 keys]] can be added to one [[Description_for_tables#users|account]]. This means that 3 signatures are required by the DC-network to accept any transaction. You can store one key yourself; two others can be stored, for example, on any of the third-party servers that will only sign your transaction after you enter the SMS-code. Alternatively you can store all keys on your computer and generate two additional signatures [http://dcoin.club/en/keys/index.html here].
+
+==See also==
+* [[private key]]
+
