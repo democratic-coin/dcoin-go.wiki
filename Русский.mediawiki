@@ -77,4 +77,4 @@ Dcoin не является форком биткоина, т.к. движок D
 * [[Режим повышенной безопасности]]
 
 |}
-![](http://dcoin.club/infographic-ru.png)
+[[http://dcoin.club/infographic-ru.png]]
