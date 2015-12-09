@@ -1,0 +1,1167 @@
+After installing [https://github.com/c-darwin/dcoin source], a local database, which is filled with the data received from the [[block|unit blocks ]], which are taken from [[Block chain | block chain]] . This article describes all the tables used.
+
+== abuses ==
+Abuzy on [[Miner | miners]] <br>
+* user_id bigint (20) <Br>
+* from_user_id bigint (20) <Br>
+* comment varchar (255) <Br>
+* time int (11) <Br>
+
+== admin_blog ==
+Blog [[admin | administrator]] <br>
+* id int (11) <br>
+* time int (10) <br>
+* lng varchar (5) <br>
+* title varchar (255) <br>
+* message text <br>
+
+== alert_messages ==
+Messages from the administrator that appear in the interface software <br>
+* id int (11) <br>
+* notification tinyint (1) <br>
+* close tinyint (1) - The user can close the message, and it will not appear <br>
+* message text - json. Each language your message and gen - for those for whom language is not enough <br>
+* currency_list varchar (1024) - For any exchange display the message. ALL - all <br>
+* block_id int (10) - For the kickbacks <br>
+
+== block_chain ==
+The main table. Chain stores blocks <br>
+* id int (11) <br>
+* hash binary (32) - A hash of the complete block header (new_block_id, prev_block_hash, merkle_root, time, user_id, level). Used as PREV_BLOCK_HASH <br>
+* head_hash binary (32) - A hash of the header block (user_id, block_id, prev_head_hash). Used to update head_hash in info_block when recovering from a fork in upd_block_info () <br>
+* data longblob <br>
+
+== cash_requests ==
+Requests for exchange for cash <br> DC
+* id bigint (20) <br>
+* time int (10) - Time to create the query. From him reckon 48 hours <br>
+* from_user_id bigint (20) <br>
+* to_user_id bigint (20) <br>
+* notification tinyint (1) <br>
+* currency_id tinyint (3) <br>
+* amount decimal (13,2) - This amount must be paid in cash <br>
+* hash_code binary (32) - hash of code, and the code is sent in a personal meeting. <br>
+* enum ('approved', 'pending') DEFAULT 'pending' - If the unit selected the correct code for the hash, then there will be approved. Rejected not, as possible without it clear that the request is not made ​​simply by looking time <br>
+* for_repaid_del_block_id int (11) - if there are no more for_repaid any one currency at a given user, then you need to check whether it has expired cash_requests, which should be noted for_repaid_del_block_id, to cash_request_out not translate over the promised amount of user in for_repaid because of overdue cash_requests <br>
+* del_block_idint (11) - During the reduction, all current cash_requests, ie which have not passed 2 days, removed <br>
+
+== cf_lang ==
+list of languages
+* id` int (11) - ID language
+* name` varchar (200) - the language
+
+
+== cf_comments ==
+Comments on the project
+* id int (11)
+* user_id int (11)
+* projectid int (11)
+* lang_id` tinyint (4)
+* comment varchar (255)
+* time int (11) - In order to be able to count the time before placing the following commentary
+* block_id int (11) - For kickbacks
+
+== cf_funding ==
+* id int (11)
+* project_id int (11)
+* user_id int (11)
+* amount decimal (15,2)
+* currency_id int (11)
+* time int (11) - DC grow yuzersky%
+* block_id int (11) - For kickbacks
+* del_block_id int (11) - Funder changed his mind and returned to the completion of the project money
+* checked tinyint (1) - in order to determine the crown cf_project.funding and cf_project.funding
+* del_checked tinyint (1) - in order to determine the crown cf_project.funding and cf_project.funding
+
+== cf_currency ==
+Currency, which is created after the successful completion of the project
+* id bigint (20) - ID goes from 1000 to id CF-exchange does not intersect with the DC-currencies
+* name char (7)
+* project_id bigint (20)
+
+== cf_projects ==
+* id bigint (20)
+* user_id int (11)
+* currency_id tinyint (4)
+* amount int (11)
+* funding decimal (15,2) - Get in the crown. How much is collected funds. Need for the project output directory, so as not to pull cf_funding ',
+* funders int (11) - Get in the crown. Number of investors. Need for the project output directory, so as not to pull cf_funding ',
+* project_currency_name char (7)
+* start_time int (11)
+* end_time int (11)
+* latitude decimal (8,5)
+* longitude decimal (8,5)
+* country varchar (100)
+* city varchar (100)
+* category_id smallint (6)
+* close_block_id int (11) - In order to know when the project is completed and could remove old data from cf_funding. It is also used to determine the status of the project - open / closed '
+* del_block_id int (11) - The project was canceled by the author, and the funds returned to investors'
+* block_id int (11) - For the kickbacks,
+* log_id bigint (20)
+* geo_checked tinyint (1) - On the crown transform coordinates in the name of the country and the city and celebrate here '
+
+== cf_projects_data ==
+* id bigint (20)
+* hide tinyint (1)
+* project_id bigint (20)
+* lang_id tinyint (4)
+* blurb_img varchar (50)
+* head_img varchar (50)
+* description_img varchar (50)
+* picture varchar (50) - If there is no video, it appears that image '
+* video_type varchar (10)
+* video_url_id varchar (50)
+* news_img varchar (50)
+* links varchar (512)
+* log_id bigint (20)
+
+== currency ==
+* id tinyint (3) <br>
+* name char (3) <br>
+* full_name varchar (50) <br>
+* max_other_currencies tinyint (3) - How many currencies this currency can Mein <br>
+* tmp_curs double <br>
+* log_id int (11) <br>
+
+== log_currency ==
+* log_id int (11) <br>
+* max_other_currencies tinyint (3) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== daemons ==
+daemons
+* name char (15) - Code designation daemon <br>
+* script char (40) - The name of the script <br>
+* param char (5) - Options to run <br>
+* pid int (11) - Pid daemon for detecting the duplicate <br>
+* time int (11) - The last time the activity daemon <br>
+* first tinyint (1) <br>
+* memory int (11) <br>
+* restart tinyint (1) - Team daemon that need to get <br>
+
+== faces ==
+Dots on a miner's photo <br>
+* user_id bigint (20) <br>
+* race tinyint (1) - Race. From 1 to 3 <br>
+* country tinyint (3) <br>
+* version int (11) - Version of set of dots <br>
+* status enum ('pending', 'used') DEFAULT 'pending' - New miner gets a status "Pending". If the result of the vote is negative, the status remains as "Pending." If the result of the vote is positive, the status changes to "Used."
+* f1 float - Segment 1 <br>
+* f2 float <br>
+* f3 float <br>
+* f4 float <br>
+* f5 float <br>
+* f6 float <br>
+* f7 float <br>
+* f8 float <br>
+* f9 float <br>
+* f10 float <br>
+* f11 float <br>
+* f12 float <br>
+* f13 float <br>
+* f14 float <br>
+* f15 float <br>
+* f16 float <br>
+* f17 float <br>
+* f18 float <br>
+* f19 float <br>
+* f20 float <br>
+* p1 float <br>
+* p2 float <br>
+* p3 float <br>
+* p4 float <br>
+* p5 float <br>
+* p6 float <br>
+* p7 float <br>
+* p8 float <br>
+* p9 float <br>
+* p10 float <br>
+* p11 float <br>
+* p12 float <br>
+* p13 float <br>
+* p14 float <br>
+* p15 float <br>
+* p16 float <br>
+* p17 float <br>
+* p18 float <br>
+* p19 float <br>
+* p20 float <br>
+* log_id bigint (20) <br>
+
+== geolocation ==
+Location miner <br>
+* id bigint (20) <br>
+* user_id int (11) <br>
+* latitude decimal (8,5) <br>
+* longitude decimal (8,5) <br>
+* votes_start_time int (11) - Start time of collecting votes, ie time of the hit records in the block <br>
+* votes_0 int (11) - Votes for <br>
+* votes_1 int (11) - Votes against <br>
+* enum ('approved', 'rejected', 'pending') DEFAULT 'pending' - pending-is canvassing <br>
+* block_id bigint (20) - A block in which entry was added. To roll back, so you know exactly what to delete <br>
+
+== holidays ==
+The time at which the miner does not get% since resting <br>
+* id bigint (20) <br>
+* user_id bigint (20) <br>
+* delete tinyint (1) - 1 is removed. you need to roll back <br>
+* start_time int (11) <br>
+* end_time int (11) <br>
+
+== info_block ==
+The current block, the data from which we have already brought to his <br>
+* hash binary (32) - A hash of the complete block header (new_block_id, prev_block_hash, merkle_root, time, user_id, level). Used as prev_hash <br>
+* head_hash binary (32) - A hash of the header block (user_id, block_id, prev_head_hash) <br>
+* block_id int (11) <br>
+* time int (10) - Time to create block <br>
+* level tinyint (4) - At what level was generated block <br>
+* current_version varchar (50) DEFAULT '0.0.1',
+* sent tinyint (4) - Was sent to block nodes specified in nodes_connections'
+
+== my_new_users ==
+That after generating a new user does not lose its private key, you can save it here <br>
+* user_id int (10) <br>
+* add_time int (11) - to remove old my_pending <br>
+* public_key varchar (3096) - It is necessary just to identify a block zaregalsya nick and mark approved <br>
+* private_key varchar (3096) <br>
+* enum ('my_pending', 'approved') DEFAULT 'my_pending'
+
+== promised_amount ==
+* id bigint (20) <br>
+* del_block_id int (11) <br>
+* user_id bigint (16) <br>
+* amount decimal (13,2) - The promised amount. On her influence reduction, and it is truncated when updating max_promised_amount (very important in case denominations Fiat). If status = repaid, then there kept count of money that gave the miner. Need to keep, just to know the total amount not to exceed max_promised_amount. For WOC amount is not needed because WOC is totally dependent on max_promised_amount <br>
+* amount_backup decimal (13,2) - Need for kickbacks when reduction <br>
+* currency_id tinyint (3) <br>
+* ps1 smallint (5) - ID of the payment system, in the currency of which he is willing to do the translation in the event of an incoming request <br>
+* ps2 smallint (5) <br>
+* ps3 smallint (5) <br>
+* ps4 smallint (5) <br>
+* ps5 smallint (5) <br>
+* start_time int (11) - Used when you need to find out who has the right to vote for a given currency, ie passed with 60 days of receipt of the status of miner or repaid (considering the time of the status miner). Changes each time you change the status. There is only the status of mining and repaid. This is a defense against the attack of clones when somehow 100,500 miners have been tested, added some currency, and voted in favor of reduction of 90%. 90 days - this time to the administrator to notice and react to such an attack <br>
+* enum ('pending', 'mining', 'rejected', 'repaid', 'change_geo', 'suspended') DEFAULT 'pending' - pending - when you first add or repeated request. change_geo is made when there is a change of location, suspended - when an admin demoted miner in the nick. TDC is incident only when the status of mining, repaid with maynerskim or yuzersky% (if the status miner = passive_miner) <br>
+* status_backup * enum ('pending', 'mining', 'rejected', 'repaid', 'change_geo', 'suspended') DEFAULT '' - When the admin bans miner, the status words suspended, and here - the status of the * status <br>
+* tdc_amount decimal (13,2) - the dismal amount by% growth. Recalculated when translating TDC on the wallet <br>
+* tdc_amount_backup decimal (13,2) - Need for kickbacks when reduction <br>
+* tdc_amount_update int (11) - Update time tdc_amount <br>
+* video_type varchar (100) <br>
+* video_url_id varchar (255) - If empty, then take the video by ID yuzera.flv. In the video, miner says he wants Mein selected currency <br>
+* votes_start_time int (11) - Each time you change the location of the new voting begins. Change location can be no more than once a day <br>
+* votes_0 int (11) <br>
+* votes_1 int (11) <br>
+* woc_block_id int (11) - It is necessary to undo the addition woc <br>
+* cash_request_out_time int (11) - Any cash_request_out leads to this entry in the recipient's request. Removed it only after at the user does not remain outstanding cash_request-s. Need for reduction_generator, to take into account only the promised amounts that have not yet frozen nevypolennymi cash_request-s <br>
+* cash_request_out_time_backup int (11) - Used new_reduction () <br>
+* cash_request_in_block_id int (11) - It is necessary to rollback cash_request_in <br>
+* del_mining_block_id int (11) - It is necessary to rollback del_promised_amount <br>
+* log_id bigint (20) <br> 
+
+== log_cf_projects ==
+* log_id bigint (20)
+* category_id tinyint (4)
+* block_id int (11)
+* prev_log_id bigint (20)
+
+== log_cf_projects_data ==
+* log_id bigint (20)
+* hide tinyint (1)
+* lang_id tinyint (4)
+* blurb_img varchar (50)
+* head_img varchar (50)
+* description_img varchar (50)
+* picture varchar (50)
+* video_type varchar (10)
+* video_url_id varchar (50)
+* news_img varchar (50)
+* links varchar (512)
+* block_id int (11)
+* prev_log_id bigint (20)
+
+== log_promised_amount ==
+* log_id bigint (20) <br>
+* del_block_id int (11) <br>
+* amount decimal (13,2) <br>
+* amount_backup decimal (13,2) <br>
+* start_time int (11) <br>
+* enum ('pending', 'mining', 'rejected', 'repaid', 'change_geo', 'suspended') <br>
+* status_backup enum ('pending', 'mining', 'rejected', 'repaid', 'change_geo', 'suspended', '') DEFAULT '<br>
+* tdc_amount decimal (13,2) <br>
+* tdc_amount_update int (11) <br>
+* video_type varchar (100) <br>
+* video_url_id varchar (255) - If empty, then take the video by ID yuzera.flv. In the video, miner says he wants Mein selected currency <br>
+* votes_start_time int (11) - Each time you change the location of the new voting begins <br>
+* votes_0 int (11) <br>
+* votes_1 int (11) <br>
+* cash_request_out_time int (11) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== log_faces ==
+Points for each user to <br>
+* log_id bigint (20) <br>
+* user_id bigint (20) <br>
+* race tinyint (1) <br>
+* country tinyint (3) <br>
+* version int (11) - Version set points <br>
+* enum ('approved', 'rejected', 'pending') <br>
+* f1 float - Segment 1 <br>
+* f2 float <br>
+* f3 float <br>
+* f4 float <br>
+* f5 float <br>
+* f6 float <br>
+* f7 float <br>
+* f8 float <br>
+* f9 float <br>
+* f10 float <br>
+* f11 float <br>
+* f12 float <br>
+* f13 float <br>
+* f14 float <br>
+* f15 float <br>
+* f16 float <br>
+* f17 float <br>
+* f18 float <br>
+* f19 float <br>
+* f20 float <br>
+* p1 float <br>
+* p2 float <br>
+* p3 float <br>
+* p4 float <br>
+* p5 float <br>
+* p6 float <br>
+* p7 float <br>
+* p8 float <br>
+* p9 float <br>
+* p10 float <br>
+* p11 float <br>
+* p12 float <br>
+* p13 float <br>
+* p14 float <br>
+* p15 float <br>
+* p16 float <br>
+* p17 float <br>
+* p18 float <br>
+* p19 float <br>
+* p20 float <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+
+== log_miners_data ==
+* log_id bigint (20) <br>
+* user_id int (11) <br>
+* miner_id int (11) <br>
+* reg_time int (11) <br>
+* enum ('miner', 'user', 'passive_miner', 'suspended_miner') <br>
+* node_public_key varbinary (512) <br>
+* face_hash varchar (128) <br>
+* profile_hash varchar (128) <br>
+* photo_block_id int (11) <br>
+* photo_max_miner_id int (11) <br>
+* miners_keepers tinyint (3) <br>
+* face_coords varchar (1024) <br>
+* profile_coords varchar (1024) <br>
+* video_type varchar (100) <br>
+* video_url_id varchar (255) <br>
+* host varchar (255) <br>
+* latitude decimal (8,5) <br>
+* longitude decimal (8,5) <br>
+* country tinyint (3) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== log_minute ==
+* user_id bigint (20) <br>
+* count int (11) - How many new user transactions made ​​per minute <br>
+
+== log_minute_invite ==
+Not used <br>
+* invite char (128) <br>
+* count int (11)
+
+== log_pct_votes ==
+* log_id bigint (20) <br>
+* time int (10) <br>
+* currency_id tinyint (3) <br>
+* miner_pct int (10) <br>
+* user_pct int (10) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== log_recycle_bin ==
+* log_id bigint (20) <br>
+* user_id bigint (20) <br>
+* profile_file_name varchar (64) <br>
+* face_file_name varchar (64) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== log_spots_compatibility ==
+* log_id int (11) <br>
+* version double <br>
+* example_spots text <br>
+* compatibility text <br>
+* segments text <br>
+* tolerances text <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id int (11) <br>
+
+== log_time_actualization ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_abuses ==
+You can only create 1 tr th with abuzy for 24h <br>
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_for_repaid_fix ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_commission ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_promised_amount ==
+To account for the count of req. on ext. / Removed. / Change promised_amount. We clean Kron <br>
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_cash_requests ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_change_geolocation ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_holidays ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_message_to_admin ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_mining ==
+* user_id bigint (20) <br>
+* time int (11)
+
+== log_time_change_host ==
+* user_id bigint (20) <br>
+* time int (11)
+
+== log_time_new_miner ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_new_user ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_node_key ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_primary_key ==
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_votes ==
+Store data up to 1 day <br>
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_votes_miners ==
+Limits to repeat the request for which voting node <br>
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_votes_nodes ==
+Voices from the nodes <br>
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_votes_complex ==
+Set of voices from miner_pct / user_pct / max_promised_amount / max_other_currencies / reduction. Currencies are not considered here. The important fact of the complex voting <br>
+* user_id bigint (20) <br>
+* time int (10)
+
+== log_time_user_avatar ==
+* user_id bigint (20)
+* time int (10)
+
+== log_time_cf_comments ==
+* user_id bigint (20)
+* time int (10)
+
+== log_time_new_cf_project ==
+* user_id bigint (20)
+* time int (10)
+
+== log_time_cf_project_data ==
+* user_id bigint (20)
+* time int (10)
+
+== log_time_cf_send_dc ==
+* user_id bigint (20)
+* time int (10)
+
+== log_transactions ==
+Store the data for the day, to avoid duplicates. <br>
+* hash binary (16) <br>
+* time int (11) <br>
+
+== log_users ==
+* log_id bigint (20) <br>
+* public_key_0 varbinary (512) <br>
+* public_key_1 varbinary (512) <br>
+* public_key_2 varbinary (512) <br>
+* referral bigint (20) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== log_variables ==
+* log_id int (11) <br>
+* data text <br>
+
+== log_votes ==
+To 1 user was not able to vote 2 times for the same <br>
+* user_id bigint (20) - Who voted <br>
+* voting_id bigint (20) - For the voice. There may be id geolocation, etc. <br>
+* enum ('votes_miners <br>' promised_amount ') - Need for voting_id <br>
+* del_block_id int (11) - In what was the removal of the block. Need for cleaning in the crown of old data and kickbacks. <br>
+
+== log_wallets ==
+Table, which will be taken during the rollback block infa <br>
+* log_id bigint (20) <br>
+* amount decimal (15,2) <Br>
+* amount_backup decimal (15,2) <br>
+* last_update int (11) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) - Id predydschuego log_id, which is written in the wallet <br>
+
+== main_lock ==
+Full lock on the supply of new units / tr-s <br>
+* lock_time int (10) <br>
+* script_name varchar (100) <br>
+* uniq tinyint (4) <br>
+
+== miners ==
+* miner_id int (11) AUTO_INCREMENT - If there is banned, then in their place are newcomers, thus all miner_id will be busy without spaces <br>
+* active tinyint (1) - 1 - active, 0 - banned <br>
+* log_id int (11) - No log_id impossible to determine whether the update is in the tabla miners or insert, as by AUTO_INCREMENT not understand, because the update may be in the latest line <br>
+
+== log_miners ==
+* log_id int (11) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id int (11) <br>
+
+== miners_data ==
+* user_id int (11) <br>
+* miner_id int (11) - Table miners <br>
+* reg_time int (11) - The time when the miner was miner_id up to vote. Opredeleyaetsya once and does not change. Need not to give the new Miner generit tr-s registration of new users and outbound <br>
+* ban_block_id int (11) - In a block miner was demoted to suspended_miner. Need to avoid crossing the tr-s degraded miner and most tr-s demotion <br>
+* enum ('miner', 'user', 'passive_miner', 'suspended_miner') DEFAULT 'user' - Changes cause recalculation of TDC in promised_amount <br>
+* node_public_key varbinary (512) <br>
+* face_hash varchar (128) - Hash photo nick <br>
+* profile_hash varchar (128) <br>
+* photo_block_id int (11) - Block, which was added to the photo <br>
+* photo_max_miner_id bigint (20) - Max. miner id when adding a photo. This photo_block_id * needed to determine the 10-node, where are the photos <br>
+* miners_keepers tinyint (3) - How many Miner photo copy of the user. By default = 10 <br>
+* face_coords varchar (1024) <br>
+* profile_coords varchar (1024) <br>
+* video_type varchar (100) <br>
+* video_url_id varchar (255) - If empty, then take the video by ID yuzera.flv <br>
+* host varchar (255) - the address of the host or IP, where the node miner <br>
+* latitude decimal (8,5) - Location can be changed without any problems, but it is at the same time start voting at promised_amount for all currencies, where the status of mining or hold <br>
+* longitude decimal (8,5) <br>
+* country tinyint (3) <br>
+* log_id bigint (20) <br>
+
+== my_admin_messages ==
+Communication with the admin, bug reports, etc.. <br>
+* id int (11) <br>
+* add_time int (11) - to remove old my_pending <br>
+* parent_id int (11) <br>
+* subject varchar (255) - Appears after decryption <br>
+* message text <br>
+* message_type tinyint (1) - 0-bug-reports <br>
+* message_subtype tinyint (1) <br>
+* encrypted blob <br>
+* decrypted tinyint (1) <br>
+* enum ('approved', 'my_pending') DEFAULT 'my_pending <br>
+* enum ('from_admin', 'to_admin') DEFAULT 'to_admin <br>
+
+== my_promised_amount ==
+Just show what data has not yet been put in blocks. Those that have already fallen, then removed <br>
+* id tinyint (3) <br>
+* add_time int (11) - to remove old my_pending <br>
+* amount decimal (13,2) <br>
+* currency_id tinyint (3) <br>
+
+== my_cash_requests ==
+* id bigint (20) <br>
+* add_time int (11) - to remove old my_pending <br>
+* time int (11) - Time to enter the block <br>
+* notification tinyint (1) <br>
+* to_user_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* amount decimal (13,2) <br>
+* comment text <br>
+* comment_enum ('encrypted <br>' decrypted ') DEFAULT' decrypted <br>
+* code varchar (64) - The secret code to be transmitted to the person who gives Fiat <br>
+* hash_code varchar (64) <br>
+* enum ('my_pending', 'pending', 'approved', 'rejected') DEFAULT 'my_pending <br>
+* cash_request_id bigint (20) <br>
+
+== my_cf_funding ==
+To the author of the project could not know who to send what products <br>
+* id` bigint (20) <br>
+* from_user_id` bigint (20) <br>
+* project_id` bigint (20) <br>
+* amount` decimal (15,2) <br>
+* del_block_id` int (11) - The block in which the transaction was canceled <br>
+* time` int (10) - The time when the transaction created a user <br>
+* block_id` int (10) - The block in which the transaction was sealed. When you roll back the block all transactions with block_id will be deleted <br>
+* comment` text <br>
+* comment_status` enum ('encrypted', 'decrypted') <br>
+
+== my_dc_transactions ==
+Need only report that shows the user <br>
+* id bigint (20) <br>
+* enum ('pending', 'approved') DEFAULT 'approved' - pending - only when sending DC with our wallet, because need to show the user that the request has been accepted <br>
+* notification tinyint (1) - alert via sms and email <br>
+*enum('cash_request<br>'from_mining_id<br>'from_repaid<br>'from_user','node_commission<br>'system_commission<br>'referral')<br>
+* type_id bigint (20) <br>
+* to_user_id bigint (20) <br>
+* amount decimal (15,2) <br>
+* commission decimal (15,2) <br>
+* del_block_id int (11) - The block in which the transaction was canceled <br>
+* time int (10) - The time when the transaction created a user <br>
+* block_id int (10) - The block in which the transaction was sealed. When you roll back the block all transactions with block_id will be deleted <br>
+* currency_id tinyint (3) <br>
+* comment text - If this is the transfer of funds between the nick or a commission, then there will be decrypted comment <br>
+* comment_enum ('encrypted <br>' decrypted ') DEFAULT' decrypted <br>
+
+== my_geolocation ==
+* id int (11) <br>
+* latitude decimal (8,5) <br>
+* longitude decimal (8,5) <br>
+* current tinyint (1) <br>
+* current_enum ('<br>' approved ',' my_pending ') DEFAULT' '- status of our application to make this current location. Not to be confused with the status of all geolocation <br>
+* enum ('approved', 'rejected', 'my_pending', 'pending') DEFAULT 'my_pending <br>
+* geolocation_id bigint (20) - It is necessary when changing the current location <br>
+
+== my_holidays ==
+* id smallint (6) <br>
+* add_time int (11) - to remove old my_pending <br>
+* start_time int (10) <br>
+* end_time int (10) <br>
+
+== my_keys ==
+Keys to authenticate the user. Use extreme <br>
+* id int (11) <br>
+* add_time int (11) - to remove old my_pending <br>
+* notification tinyint (1) <br>
+* public_key varbinary (512) - It is necessary to search the users <br>
+* private_key varchar (3096) - Keep those who are not afraid <br>
+* password_hash varchar (64) - Keep those who are not afraid <br>
+* enum ('my_pending', 'approved') DEFAULT 'my_pending <br>
+* my_time int (10) - Record creation time <br>
+* time int (10) - Time of the block <br>
+* block_id int (11) - For the definition of kickbacks and extreme <br>
+
+== my_log ==
+Anything that sends the soap, is logged here <br>
+* id int (11) <br>
+* time int (11) <br>
+* data varchar (1024) <br>
+
+== my_node_keys ==
+* id int (11) <br>
+* add_time int (11) - to remove old my_pending <br>
+* public_key varbinary (512) <br>
+* private_key varchar (3096) <br>
+* enum ('my_pending', 'approved') DEFAULT 'my_pending <br>
+* my_time int (11) - Record creation time <br>
+* time bigint (20) <br>
+* block_id int (11) <br>
+
+== my_notifications ==
+* name varchar (200) <br>
+* email tinyint (1) <br>
+* sms tinyint (1) <br>
+* sort tinyint (3) <br>
+* important tinyint (1) <br>
+
+== my_complex_votes ==
+It is only necessary to send the notification that it is time to vote <br>
+* last_voting int (11) - Time of the last vote <br>
+* notification tinyint (1) - Notice that since the last vote has been more than 2 weeks <br>
+
+== my_votes_reduction ==
+It is only necessary to send the notification that it is time to vote <br>
+* last_voting int (11) - Time of the last vote <br>
+* notification tinyint (1) DEFAULT '0' - Notice that since the last vote has been more than 2 weeks <br>
+
+== my_table ==
+* user_id bigint (20) <br>
+* miner_id int (11) <br>
+* enum ('bad_key <br>' my_pending ',' miner ',' user ',' passive_miner ',' suspended_miner ') DEFAULT' my_pending '- bad_key - this is when the user zaregalsya on someone else's key, which is found on the public, or if have an old key instead of the new <br>
+* race tinyint (1) - Race. From 1 to 3 <br>
+* country tinyint (3) - Can only be used locally to test the miners of the destination country <br>
+* notification_status tinyint (1) - Notice. If you change the status of the reset <br>
+* mail_code varchar (100) <br>
+* login_code int (11) - To sign the authorization <br>
+* email varchar (100) <br>
+* notification_email tinyint (1) <br>
+* host varchar (255) - Host of the user for which it is available outside <br>
+* host_enum ('my_pending', 'approved') DEFAULT 'my_pending <br>
+* geolocation varchar (200) - Current location miner <br>
+* geolocation_enum ('my_pending', 'approved') DEFAULT 'my_pending <br>
+* location_country tinyint (3) <br>
+* invite char (128) <br>
+* face_coords varchar (1024) - The points that the user paid for your photo <br>
+* node_voting_send_request int (10) - When we have sent a request to the DC-network for granting us the status of \ "Miner \" <br>
+* profile_coords varchar (1024) - The points that the user paid for your photo <br>
+* video_url_id varchar (255) - Video that shows the face of the user <br>
+* video_type varchar (100) <br>
+* lang char (2) - Remember the language for the user <br>
+* use_smtp tinyint (1) <br>
+* smtp_server varchar (100) <br>
+* smtp_port int (11) <br>
+* smtp_ssl tinyint (1) <br>
+* smtp_auth tinyint (1) <br>
+* smtp_username varchar (100) <br>
+* smtp_password varchar (100) <br>
+* miner_pct_id smallint (5) <br>
+* user_pct_id smallint (5) <br>
+* repaid_pct_id smallint (5) <br>
+* api_token_hash varchar (64) <br>
+* sms_http_get_request varchar (255) <br>
+* notification_sms_http_get_request int (11) <br>
+* show_sign_data tinyint (1) - If 0, then do not show data for signature, if the user only one key praymari <br>
+* uniq set ('one') DEFAULT '1 <br>
+
+== new_version ==
+Here written a new version that is loaded in the public <br>
+* version varchar (50) <br>
+* alert tinyint (1) <br>
+* notification tinyint (1) <br>
+
+== nodes_ban ==
+Banim 1 hour of those who give us the data with errors <br>
+* user_id int (11) <br>
+* ban_start int (10) <br>
+* info text <br>
+
+== nodes_connection ==
+Nodes that helmet and data from which the data <br>
+* host varchar (100) <br>
+* user_id int (11) - In order to obtain the public key, which encrypt blocks and tr-s <br>
+* block_id int (11) - ID block, which is at this node. To send him only> = <br>
+
+== pct ==
+% Miner, nick. Based pct_votes <br>
+* id int (11) <br>
+* time int (10) - time block in which were new% <br>
+* notification tinyint (1) <br>
+* currency_id tinyint (3) <br>
+* miner decimal (13,13) <br>
+* user decimal (13,13) <br>
+* block_id int (10) - It is necessary for kickbacks <br>
+
+== max_promised_amounts ==
+Based votes_max_promised_amount <br>
+* id int (11) <br>
+* time int (10) - time block in which were new max_promised_amount <br>
+* notification tinyint (1) <br>
+* currency_id tinyint (3) <br>
+* amount int (11) <br>
+* block_id int (10) - It is necessary for kickbacks <br>
+
+== max_other_currencies_time ==
+Last update time max_other_currencies_time in currency <br>
+* time int (10) <br>
+
+== max_other_currencies ==
+Based votes_max_other_currencies <br>
+* id int (11) <br>
+* time int (10) - time block in which were new max_other_currencies <br>
+* notification tinyint (1) <br>
+* currency_id tinyint (3) <br>
+* count int (11) <br>
+* block_id int (10) - It is necessary for kickbacks <br>
+
+== reduction ==
+When was the last procedure cuts for a particular currency. To count the 2 weeks before the next <br>
+* id int (11) <br>
+* time int (10) - Time of the block in which it was made: Halving <br>
+* notification tinyint (1) <br>
+* currency_id tinyint (3) <br>
+* pct tinyint (2) <br>
+* block_id int (10) - It is necessary for kickbacks <br>
+
+== votes_miner_pct ==
+Voting for%. Every 14 days counting <br>
+* user_id bigint (20) <br>
+* time int (11) - It is only necessary to determine whether or not the user has voted. Depends on it, he will receive maynersky or yuzersky% <br>
+* currency_id tinyint (3) <br>
+* pct decimal (13,13) <br>
+* log_id bigint (20) <br>
+
+== log_votes_miner_pct ==
+* log_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* time int (11) <br>
+* pct decimal (13,13) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== votes_user_pct ==
+Voting for%. Every 14 days counting <br>
+* user_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* pct decimal (13,13) <br>
+* log_id bigint (20) <br>
+
+== log_votes_user_pct ==
+* log_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* pct decimal (13,13) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+
+== votes_reduction ==
+Voting for the reduction in the volume of coins. Every 14 days counting <br>
+* user_id bigint (20) <br>
+* time int (11) - Taking into account only the freshest voices, ie one vote only one cut <br>
+* currency_id tinyint (3) <br>
+* pct tinyint (2) <br>
+* log_id bigint (20) <br>
+
+== log_votes_reduction ==
+* log_id bigint (20) <br>
+* time int (11) <br>
+* currency_id tinyint (3) <br>
+* pct tinyint (2) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+ 
+== votes_max_promised_amount ==
+Every 2 weeks based on these votes Updated On currency.max_promised_amount <br>
+* user_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* amount int (11) - The options are specified in the script, otherwise there will be problems with the search option of the winning <br>
+* log_id bigint (20) <br>
+
+== log_votes_max_promised_amount ==
+* log_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* amount int (11) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+ 
+== votes_max_other_currencies ==
+Every 2 weeks based on these votes Updated On currency.max_other_currencies <br>
+* user_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* count int (11) - The options are specified in the script, otherwise there will be problems with the search option of the winning <br>
+* log_id bigint (20) <br>
+
+== log_votes_max_other_currencies ==
+* log_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* count int (11) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id bigint (20) <br>
+ 
+== points ==
+Points miners, which is solved, they will receive maynerskie% or yuzersky <br>
+* user_id bigint (20) <br>
+* time_start int (11) - From what time is measured 1 month <br>
+points int (11) - Scores on a miner for voting <br>
+* log_id bigint (20) <br>
+
+== log_points ==
+* log_id int (11) <br>
+* time_start int (11) <br>
+* points int (11) <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id int (11) <br>
+
+== points_status ==
+Status of users on the basis of counting points <br>
+* user_id bigint (20) <br>
+* time_start int (11) - The start time status. Until when this status is valid, define the simple addition of an array of time to be 30 days <br>
+* enum ('user', 'miner') DEFAULT 'user',
+* block_id int (11) - It should be easy to roll back '
+
+== queue_blocks ==
+Blocks that we need to take away from the specified nodes <br>
+* head_hash binary (32) <br>
+* hash binary (32) <br>
+* user_id int (10) <br>
+* block_id int (11) <br>
+
+== queue_testblock ==
+The queue at the front check competing blocks <br>
+* head_hash binary (32) - A hash of the header block (user_id, block_id, prev_head_hash) <br>
+* data longblob <br>
+
+== queue_tx ==
+Tr-s, we should check <br>
+* hash binary (16) - md5 from tr-ii <br>
+* high_rate tinyint (1) DEFAULT '0' - If 1, it means the admin tr Notices <br>
+* data longblob <br>
+* _tmp_node_user_id VARCHAR (255)
+
+== recycle_bin ==
+* user_id bigint (20) <br>
+* profile_file_name varchar (64) <br>
+* face_file_name varchar (64) <br>
+* log_id bigint (20) <br>
+
+== spots_compatibility ==
+Compatibility with the current version of the previous points <br>
+* version int (11) <br>
+* example_spots text - points that are applied to the sample 2 photo (front and profile) <br>
+* compatibility text - What version is compatible <br>
+* segments text - is necessary for the compilation of segments in new_miner () <br>
+* tolerances text - Possible differences between the points when looking for photo-takes <br>
+* log_id int (11) <br>
+
+== testblock ==
+It should be on the stage of competition, who have less hash <br>
+* block_id int (11) - ID of the test unit <br>
+* time int (10) - The time when the unit got here <br>
+* level tinyint (4) - Writing here for use in making the header <br>
+* user_id int (11) - According to compute the hash id caps <br>
+* header_hash binary (32) - Hash Hats: Measured by them, who have less - that is steeper. Hash is generated at the preparation of the data block <br>
+* signature blob - Signature block users, whose minimum hash caps we took <br>
+* mrkl_root binary (32) - Hash tr-s. That every time you do not check the same data, just compare hashes <br>
+* enum ('active <br>' pending ') DEFAULT' active '- specify a script testblock_disseminator.php <br>
+* uniq tinyint (1) <br>
+
+== testblock_lock ==
+* lock_time int (10) <br>
+* script_name varchar (30) <br>
+* uniq tinyint (4) <br>
+
+== transactions ==
+All nezanesennye unit tr-s that we have <br>
+* hash binary (16) - All hashes of this tabla helmet to someone who want to get a block (ie, missing tr-s for the compilation unit) <br>
+* data longblob - The body of the tr-s <br>
+* verified tinyint (1) DEFAULT '1' - remaining after the arrival of the new unit tr-s marked as \ "unchecked \", and they need to check on the new <br>
+* used tinyint (1) - After the fall into the unit, put a 1, and those who already stood 1 - delete <br>
+* high_rate tinyint (1) - 1 - Admin, 0 - other <br>
+* for_self_use tinyint (1) - for new_pct (pct_generator.php), because this tr-Ia is valid only with the power that Generate whoever Generate this tr-uw <br>
+* type tinyint (4) - Type of tr-s. Need to avoid falling into the unit 2-tr-s of the same type from one user <br>
+* user_id tinyint (4) - It is necessary to avoid falling into the unit 2-tr-s of the same type from one user <br>
+* third_var int (11) - To avoid crossing one block removal of the promised amount and request its return on the DC. And to avoid voting for the same object by the same users in the same block <br>
+* counter tinyint (3) - To avoid loops when checking tr-s: verified = 1, the new block, verified = 0. Upon reaching 10 and remove the tr-uw <br>
+* sent tinyint (1) - was sent to nodes specified in nodes_connections <br>
+
+== transactions_testblock ==
+Tr-s, which are used in the current testblock <br>
+* id int (11) AUTO_INCREMENT - Ranking is very important <br>
+* hash binary (16) - md5 for exchange only missing tr mi <br>
+* data longblob <br>
+* type tinyint (4) - Type of tr-s. Need to avoid falling into the unit 2-tr-s of the same type from one user <br>
+* user_id tinyint (4) - It is necessary to avoid falling into the unit 2-tr-s of the same type from one user <br>
+* third_var int (11) - To avoid crossing one block removal of the promised amount and request its return on the DC. And to avoid voting for the same object by the same users in the same block <br>
+
+== log_commission ==
+Each miner determines what commission with tr-s will accrue to him if he will generally try to block <br>
+* log_id bigint (20) <br>
+* commission text <br>
+* block_id int (11) - In what block was entered. Need to remove old data <br>
+* prev_log_id int (11) <br>
+
+== commission ==
+Each miner determines what commission with tr-s will accrue to him if he will generally try to block <br>
+* user_id bigint (20) <br>
+* commission text - the Commission for all currencies in the json. If a currency is not listed, then the commission will be zero. currency_id,%, min., max. <br>
+* log_id int (11) <br>
+
+== my_commission ==
+Each miner determines what commission with tr-s will accrue to him if he will generally try to block <br>
+* currency_id int (11) <br>
+* pct float <br>
+* min float <br>
+* max float
+
+== users ==
+This table contains the public keys of all the [[Anonimnyy_polzovatel | users]] and [[Miner | miners]].
+* user_id bigint (20) AUTO_INCREMENT - It will be used to send money <br>
+* public_key_0 varbinary (512) - The public key, which verifies all transactions from the user <br>
+* public_key_1 varbinary (512) - 2nd key if there <br>
+* public_key_2 varbinary (512) - the third key, if there <br>
+* referral bigint (20) - Those who zaregalsya of the user and is now getting him RCB <br>
+* log_id bigint (20) <br>
+
+== variables ==
+* name varchar (35) <br>
+* value text <br>
+* comment varchar (255) <br>
+
+== votes_miners ==
+Separated from miners_data, the voices were exactly behind the recent data <br>
+* id bigint (20) <br>
+* enum ('node_voting <br>' user_voting ') <br>
+* user_id bigint (20) - Who are voting <br>
+* votes_start_time int (10) <br>
+* votes_0 int (11) <br>
+* votes_1 int (11) <br>
+* votes_end tinyint (1) <br>
+* end_block_id bigint (20) - In a block, we set the forced end to a node <br>
+* cron_checked_time int (11) - On the crown checked, not whether we need to download photos of the user to his server <br>
+
+== votes_referral ==
+Voting for RCB%. Every 14 days counting <br>
+* user_id bigint (20) <br>
+* first tinyint (2) <br>
+* second tinyint (2) <br>
+* third tinyint (2) <br>
+* log_id bigint (20) <br>
+
+== log_votes_referral ==
+* log_id bigint (20) <br>
+* user_id bigint (20) <br>
+* first tinyint (2) <br>
+* second tinyint (2) <br>
+* third tinyint (2) <br>
+* block_id int (11) <br>
+* prev_log_id int (10) <br>
+
+== referral ==
+* first tinyint (2) <br>
+* second tinyint (2) <br>
+* third tinyint (2) <br>
+* log_id int (11)
+
+== log_referral ==
+* log_id bigint (20) <br>
+* first tinyint (2) <br>
+* second tinyint (2) <br>
+* third tinyint (2) <br>
+* block_id int (11) <br>
+* prev_log_id int (10) <br>
+
+== install ==
+Used only during the installation <br>
+* progress varchar (10) - At what stage stopped
+
+== wallets ==
+Who as a currency <br>
+* user_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* amount decimal (15,2) <br>
+* amount_backup decimal (15,2) - Can be zeroed unevenly due to processing and then - rollback new_reduction () <br>
+* last_update int (11) - the last time with the recalculation of% of miner_pct <br>
+* log_id bigint (20) - ID log_wallets, where we will take the data with rollback to 1 unit. 0 - means if you roll back you need to delete a row <br>
+
+== wallets_buffer ==
+Add up all the write-offs that are not yet in the block <br>
+* hash binary (32) - Hash transaction. You need to delete the data from the buffer after the transaction has been processed in a block or canceled due to errors in the re-examination of <br>
+* del_block_id bigint (20) - Since can not be deleted because of possible rollback block has to do * delete = 1, and by night - clean <br>
+* user_id bigint (20) <br>
+* currency_id tinyint (3) <br>
+* amount decimal (15,2) <br>
+* block_id bigint (20) - It may be = 0 block number in which the record was entered. If the block is in the front. test would be invalid, then just delete all the data on block_id <br>
+
+== forex_orders ==
+* id bigint (20) <br>
+* user_id bigint (20) - Whose warrant <br>
+* sell_currency_id tinyint (3) - What sold <br>
+* sell_rate decimal (20,10) - At what rate to buy_currency_id <br>
+* amount decimal (15,2) - How much is left on this order <br>
+* buy_currency_id int (10) - What is the currency needed <br>
+* commission decimal (15,2) - What is the commission given node generator <br>
+* empty_block_id bigint (20) - If the order is devastated, then there will be a block number. To then remove old records <br>
+* del_block_id bigint (20) - If the user decided to delete the order, then there will be a block number <br>
+
+== log_forex_orders ==
+All orders that have been affected by the tr-s <br>
+* id bigint (20) <br>
+* main_id bigint (20) - ID of log_forex_orders_main. For kickbacks <br>
+* order_id bigint (20) - What order was involved. For kickbacks <br>
+* amount decimal (15,2) - What amount has been deducted from the order <br>
+* to_user_id bigint (20) - Which has been credited to the user amount <br>
+* new tinyint (3) - If 1, then created a new order. At 1 amount is not specified, because during the rollback will simply remove the entry from forex_orders <br>
+* block_id bigint (20) - For the kickbacks <br>...
+
+== log_forex_orders_main ==
+Each order is written here. When you roll back any order simply take the last line here <br>
+* id bigint (20) <br>
+* block_id bigint (20) - To be able to understand what data can be safely removed from their old <br>
+
+== log_time_money_orders ==
+In one block should not get more than 10 tr-s transfer of funds or the creation of forex-orders for an amount less than the equivalent of $ 0.05-0.1 at the current rate <br>
+* tx_hash binary (16) - On this hash is noted that the transport Notices hit the block, and put * del_block_id <br>
+* user_id bigint (20) <br>
+* del_block_id bigint (20) - block_id here written at a time when transport Notices hit the block and is not used for the frontal test. Need to be able to understand what data can be safely removed from their old <br>
+
+== _ my_admin_messages ==
+This tabla is only visible to admin <br>
+* id bigint (20) <br>
+* add_time int (11) - to remove old my_pending <br>
+* user_int_message_id int (11) - ID message that sends the user <br>
+* parent_user_int_message_id int (11) - Parent_id, which sends the user <br>
+* user_id bigint (20) <br>
+* enum ('from_user', 'to_user') <br>
+* subject varchar (255) <br>
+* encrypted blob <br>
+* decrypted tinyint (1) <br>
+* message text <br>
+* message_type tinyint (1) <br>
+* message_subtype tinyint (1) <br>
+* enum ('my_pending', 'approved') DEFAULT 'my_pending <br>
+* close tinyint (1) - The question was closed, so no longer loomed <br>
+
+== my_comments ==
+To make it easier to understand the cause of failure <br>
+* enum ('miner', 'promised_amount') <br>
+* vote_id int (11) <br>
+* comment varchar (255)
+
+== authorization ==
+* hash binary (16) <br>
+* data varchar (20) <br>
+
+== community ==
+If not empty, then working in the mode pool <br>
+* user_id int (11) <br>
+
+== backup_community ==
+* uniq enum ('1') DEFAULT '1 <br>
+* data text <br>
+
+== payment_systems ==
+For those who want to meet to share their code for cash <br>
+* id bigint (20) <br>
+* name varchar (255) <br>
+
+== config ==
+* php_path varchar (255) - It is necessary to start the daemons <br>
+* my_block_id int (11) - Parallel to info_block and write here. Need for zeroing worksheets to know to what unit do not touch tabla my_ <br>
+* local_gate_ip varchar (255) - If there is not empty, then connector.php will be inactive and ip for disseminator.php will be taken here. Need for protected mode <br>
+* static_node_user_id int (11) - All outgoing tr-s will be signed by the public key of the node. Need for protected mode <br>
+* in_connections_ip_limit int (11) - Number of requests from 1 ip per minute <br>
+* in_connections int (11) - Number of nodes and simple users, from whom we receive the data. We believe the number of ip 1 minute <br>
+* out_connections int (11) - Number of nodes who helmet data <br>
+* bad_blocks text - Rooms and sign of bad blocks. Need not to pick up a longer, but buggy chain blocks <br>
+* pool_max_users int (11) DEFAULT '100 <br>
+* pool_admin_user_id int (11)
+
+
+== See. also ==
+* [[Transactions]]
+* [[Block]]
+* [[Block chain]]
+* [[Block Generating Miner]]
+
