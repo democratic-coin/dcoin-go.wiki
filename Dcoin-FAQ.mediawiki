@@ -42,25 +42,25 @@ The mere fact of existence of such farms assumes that Dcoin has developed and ea
 
 ==Who and how determines the speed of DC emission?==
 Every 2 weeks [[miner|miners]] [[Transactions#votes_complex|vote]] on each currency they have in their [[promised amount|promised amounts]].<br>
-<img src="http://en.wiki.dcoin.club:8080/images/en-voting.png"><br>
+<img src="http://dcoin.club/wiki-files/en-voting.png"><br>
 Once every 2 weeks a [[block]] is generated, in which % is [[Transactions#new_pct|selected]] based on the voting results.<br>
 
-<img src="http://en.wiki.dcoin.club:8080//images/en-voting2.png"><br>
+<img src="http://dcoin.club/wiki-files/en-voting2.png"><br>
 Graph above shows that most people voted for 600, which means 600% per annum for DUSD for the following 2 weeks. In fact, there are no 600% per annum in Dcoin – that’s just a forecast. [[Reduction of coins|Coin volume decrease]] may result in lower percentage per annum than selected. It is only safe to say that coin volume in the next block will be increased by about 0.00074%, or by 0.00000617044 % per second, subject to coin volume being below the volume of promised amounts and less than 50% vote for the decrease.
 
 ==How, for example, DUSD are exchanged for actual US dollars==
 Say, you have 30 DUSD in your wallet.<br>
 Go to “Mining” – “Conversion into Cash”, look on the map for someone nearby, who has the [[promised amount]] we need. Provide your contact details and send a request. Your contacts are [https://en.wikipedia.org/wiki/RSA_%28cryptosystem%29#Encryption encoded with the open key] of the request addressee, i.e. nobody but the addressee will be able to decipher your contacts. Write down the code (in this example: fb7d5710354776926c547b4fdb856288) – it will be of use later.<br>
 
-<img src="http://en.wiki.dcoin.club:8080//images/en-cash_request.jpg"><br><br>
+<img src="http://dcoin.club/wiki-files/en-cash_request.jpg"><br><br>
 The addressee of our request receives notification by email or SMS about the request for his promised amount. This is how it looks in the interface:<br>
-<img src="http://en.wiki.dcoin.club:8080//images/en-cash_request_in.png"><br><br>
+<img src="http://dcoin.club/wiki-files/en-cash_request_in.png"><br><br>
 From now on addressee has exactly 48 hours to [[transactions#cash_request_in|enter the code]], known only to you. After entering the code he receives +30 DUSD that will be debited from your account. If the code is not entered, his account will be downgraded from miner’s to user’s and DCs on [[promised amount|promised amounts] will stop growing. Simply put, addressee shall contact you using contact details you provided, schedule a meeting and exchange his or her cash for your code.
 
 ==Is it necessary to meet to exchange code for cash?==
 No, personal meeting is only recommended as the safest way to exchange code for cash. When adding the promised amount, you may provide a list of e-money that you’re ready to pay in case you [[transactions#cash_request_out|receive a request]]. In this case one shall pay attention to the following information about the miner, who sent you a request date of registration and complaints.<br>
 If, for example, you want to exchange your DC for webmoney, just select webmoney during the search:<br>
-<img src="http://en.wiki.dcoin.club:8080//images/en-cash_request_pp.png">
+<img src="http://dcoin.club/wiki-files/en-cash_request_pp.png">
 
 ==What happens if I miss an incoming request to exchange DC for cash?==
 1. DC on [[promised amount|promised amounts]] stop growing.<Br>
