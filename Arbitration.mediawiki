@@ -1,0 +1,14 @@
+Arbitration allows to make safe deals within Dcoin.
+==List of trusted arbiters==
+To use the arbitration add the list of arbiters seller/buyer trust.
+==The same arbiters==
+Seller and buyer must have one common arbiter. Number of arbiters for one deal may vary up to 5. Every arbiter gets fee.
+==Moneyback==
+Money back request is available during period specified at the time of bargain (deal,transaction). Seller, buyer and arbiters of this deal may see this request. Any of arbiters of this deal may return the full amount or just the part of it. Funds for refund will be taken from seller expense, if there no enough money, [[Crediting|credit]] line will be opened.
+==Seller options==
+Seller may change number of days for new deals, during which buyer can request money back. Also seller can change % of holdback (the amount which holds at the seller expense)
+==Arbiter options==
+Arbiter may specify kinds of deals he/she wants to consider.(min/max amount of deal, min/max fee, currency he/she works with)
+==Changing dispute time==
+Arbiter can once increase dispute time up to 180 day
+
