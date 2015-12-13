@@ -1,9 +1,9 @@
-Coins are created automatically on users and miners accounts. Coin cloning speed is determined by miners via [[Dcoin_FAQ#Who_and_how_determines_the_speed_of_DC_emission.3F?|voting]].<br>
+Coins are created automatically on users and miners accounts. Coin cloning speed is determined by miners via [[Dcoin-FAQ#Who_and_how_determines_the_speed_of_DC_emission|voting]].<br>
 New coins are also created when a miner transfers DCs from [[promised amount|promised amounts]] to his wallet:<br>
 * Referral DCs are credited to miner that issues a key to another miner. Referral percentage is determined via voting in the [[Transactions#votes_complex | votes_complex]].<br>
 * [[Variables#system_commission | System commission]]  is credited to the [[admin]].<br>
 
 
 ==See also==
-* [[Dcoin_FAQ#Who_and_how_determines_the_speed_of_DC_emission.3F?| FAQ: Who and how determines the speed of DC emission?]]
+* [[Dcoin-FAQ#Who_and_how_determines_the_speed_of_DC_emission| FAQ: Who and how determines the speed of DC emission?]]
 
