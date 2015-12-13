@@ -32,7 +32,7 @@ To become a miner, one needs to make a video and take two photos<br>
 Photo and video are required so that one person could not create multiple accounts in Dcoin. After sending the [[Transactions#new_miner | new_miner]]  transaction, photo is copied to 10 random nodes and stored there permanently. Video is only needed to match the face on photos and on the video. But it is stored in the [https://github.com/c-darwin/dcoin_miners archive] for good measure. Anyone can collect similar archive – to do so simply parse the [[Description for tables#miners_data | miners_data]] table and store data on your hard drive.
 
 ==See also==
-* [[Dcoin_FAQ#Why_is_it_Impossible_to_Fake_a_Video.3F|Why is it Impossible to Fake a Video?]]
+* [[Dcoin-FAQ#Why_is_it_Impossible_to_Fake_a_Video|Why is it Impossible to Fake a Video?]]
 * [[Anonymous]]
 * [[Points]]
 
