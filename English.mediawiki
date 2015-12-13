@@ -24,7 +24,7 @@
 * [[Private-key|Private key]]
 * [[Exchange]]
 * [[Decentralized crowdfunding]]
-* [[Crediting‎]]
+* [[Crediting]]
 * [[Restoration access]]
 * [[API Integration]]
 * [[Arbitration]]
