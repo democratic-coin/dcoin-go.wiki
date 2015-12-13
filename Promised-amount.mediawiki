@@ -12,7 +12,7 @@ As soon as the promised amount is approved, coins are accrued to it. The higher 
 If a promised amount was not [[Transactions#cash_request_out|requested]] by other miners, it can be deleted. Upon deletion, all Dcoins that were not added to the wallet are automatically transferred there. 
 
 == Request for the Promised Amount ==
-[[Transactions#cash_request_out|request]]  to exchange the specified promised amount or 1/5th of it for the similar amount of Dcoins may come at any time. Such a request may come from any miner that has a necessary amount of Dcoins in his wallet. After such amount of cash is transferred, miner shall give you a code, which shall be specified in a [[Transactions# ash_request_in|cash_request_in]] transaction. After such cash_request_in is added to the block chain, you will receive the amount of Dcoins specified in the cash_request_out. [[Dcoin_FAQ # What happens if I accidentally miss an incoming request to the DC exchange for cash?|What happens, if you fail to enter the code within 48 hours]].
+[[Transactions#cash_request_out|request]]  to exchange the specified promised amount or 1/5th of it for the similar amount of Dcoins may come at any time. Such a request may come from any miner that has a necessary amount of Dcoins in his wallet. After such amount of cash is transferred, miner shall give you a code, which shall be specified in a [[Transactions# ash_request_in|cash_request_in]] transaction. After such cash_request_in is added to the block chain, you will receive the amount of Dcoins specified in the cash_request_out. [[Dcoin-FAQ#What_happens_if_I_miss_an_incoming_request_to_exchange_DC_for_cash|What happens, if you fail to enter the code within 48 hours]].
 
 == Maximum Requested Amount==
 Maximum requested amount is determined by voting separately for each currency. 
@@ -25,5 +25,5 @@ In case personal meeting is inconvenient for you, you may additionally specify s
 
 
 ==See also==
-* [[Dcoin_FAQ#What_happens_if_I_miss_an_incoming_request_to_exchange_DC_for_cash.3F | What happens if I miss an incoming request to exchange DC for cash?]]
-* [[Dcoin_FAQ#Who_and_how_determines_the_speed_of_DC_emission.3F | Who and how determines the speed of DC emission?]]
+* [[Dcoin-FAQ#What_happens_if_I_miss_an_incoming_request_to_exchange_DC_for_cash | What happens if I miss an incoming request to exchange DC for cash?]]
+* [[Dcoin-FAQ#Who_and_how_determines_the_speed_of_DC_emission | Who and how determines the speed of DC emission?]]
