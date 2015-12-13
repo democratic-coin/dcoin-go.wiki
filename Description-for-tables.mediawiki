@@ -996,7 +996,7 @@ Each miner determines what commission with tr-s will accrue to him if he will ge
 * max float
 
 == users ==
-This table contains the public keys of all the [[Anonimnyy_polzovatel | users]] and [[Miner | miners]].
+This table contains the public keys of all the [[Anonymous|users]] and [[Miner | miners]].
 * user_id bigint (20) AUTO_INCREMENT - It will be used to send money <br>
 * public_key_0 varbinary (512) - The public key, which verifies all transactions from the user <br>
 * public_key_1 varbinary (512) - 2nd key if there <br>
