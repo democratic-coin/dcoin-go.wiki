@@ -1,6 +1,6 @@
 #Use 2 computers (or 2 virtual machines). 1st shall be connected to internet, 2nd shall be disconnected from internet. Set up an internal network between the computers.<br>
 #Н Set up web server on the 1st computer and place the following 3 files in the root folder: protected_gate_tx.php, protected_get_block.php, protected_get_max_block.php, downloadable from [https://github.com/c-darwin/dcoin here].<br>
-#Install [https://github.com/c-darwin/dcoin|Dcoin source] on the 2nd computer, go to database control panel, find the config table and specify local_gate_ip: internal IP address of the 1st computer; and static_node_user_id: User ID, to which [[node]] you will be sending data.
+#Install Dcoin on the 2nd computer, go to database control panel, find the config table and specify local_gate_ip: internal IP address of the 1st computer; and static_node_user_id: User ID, to which [[node]] you will be sending data.
 
 
 == See also ==
