@@ -1,6 +1,6 @@
 Dcoin exchange rate to the national [[currencies|currency]] that it copies is always 1:1. 1 DUSD always costs 1 USD, 1 DRUB always costs 1 RUB.<br>
 Instead of the exchange rate fluctuation, Dcoin uses the DC volume increase by means of [[mining|% increase]] and its decrease by means of [[Reduction of coins|the coin volume decrease]].<br>
-If a [[miner]] to whom you [[Dcoin-FAQ#How.2C_for_example.2C_DUSD_are_exchanged_for_actual_US_dollars|sent a request]] to exchange of your Dcoins for his cash does not agree with a 1:1 rate, you simply send a request to another miner. But if the total number of declining miners in the system becomes too high, the process of [[Reduction of coins|coin volume decrease]] is launched. 
+If a [[miner]] to whom you [[Dcoin-FAQ#How_for_example_DUSD_are_exchanged_for_actual_US_dollars]] to exchange of your Dcoins for his cash does not agree with a 1:1 rate, you simply send a request to another miner. But if the total number of declining miners in the system becomes too high, the process of [[Reduction of coins|coin volume decrease]] is launched. 
 
 == See also==
 * [[mining|Emission]]
