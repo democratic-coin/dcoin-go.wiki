@@ -100,7 +100,7 @@ No. It is impossible to exceed the maximum promised amount. Even if you transfer
 * [[Promised amount]]
 * [[Holidays]]
 * [[pool|Pools]]
-* [[Exchanges]]
+* [[Exchange]]
 * [[Points]]
 * [[Admin]]
 * [[Private key]]
