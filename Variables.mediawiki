@@ -29,7 +29,7 @@ The maximum length of [[holidays | holidays]] <br>
 Current value: 31536000
 
 === limit_abuses ===
-How many miners can send [[Complaints_about_Miners|complaint]] <br>
+How many miners can send [[Complaints-about-Miners|complaint]] <br>
 Current value: 100
 
 === limit_abuses_period ===
