@@ -7,12 +7,10 @@ Every [[Miner | miner]] has a Node-key. It is used to sign new [[block | blocks]
 * [[Transactions#votes_node_new_miner | votes_node_new_miner]]
 * [[Transactions#change_node_key | change_node_key]]
 
-Public key is stored in the table [[Description_for_tables#miners_data | miners_data: node_public_key]]<br>
-Private key is also stored on the [[Node | node]] in the table [[Description_for_tables#my_node_keys | my_node_keys]] in order to allow automatic signing of the [[block | block]].
+Public key is stored in the table [[Description-for-tables#miners_data | miners_data: node_public_key]]<br>
+Private key is also stored on the [[Node | node]] in the table [[Description-for-tables#my_node_keys | my_node_keys]] in order to allow automatic signing of the [[block | block]].
 
 ==See also==
 * [[Block]]
 * [[Miner]]
 * [[Node]]
-
-
