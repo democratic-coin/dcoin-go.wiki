@@ -1,5 +1,5 @@
-Private key provides for full control of both [[Anonymous|user]] and [[miner]] accounts. Loss of private key means the loss of all funds on the account (unless the access recovery function was activated in advance). You can have not one but 3 private keys, in which case each transaction will require [[Triple_signature|3 signatures]].<br>
-Public key(s) is stored on the [[node]] in the [[Description_for_tables#users|users]] table (public_key_0, public_key_1, public_key_2)<br>
+Private key provides for full control of both [[Anonymous|user]] and [[miner]] accounts. Loss of private key means the loss of all funds on the account (unless the access recovery function was activated in advance). You can have not one but 3 private keys, in which case each transaction will require [[Triple-signature|3 signatures]].<br>
+Public key(s) is stored on the [[node]] in the [[Description-for-tables#users|users]] table (public_key_0, public_key_1, public_key_2)<br>
 It is highly not recommend storing the private key on the node.
 
 ==See also==
