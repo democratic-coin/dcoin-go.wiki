@@ -10,7 +10,7 @@ Every [[miner]] can transfer his/her [[node | node]] into a pool. A node may be 
 |}
 
 ==Risks related with pools== 
-Using pools is more comfortable than installing a source code by yourself, but the risks have to be taken into consideration. A pool admin can share any information about the server. It means that it’s possible to create fraudulent cash requests and steal primary keys.
+Using pools is more comfortable than installing Dcoin by yourself, but the risks have to be taken into consideration. A pool admin can share any information about the server. It means that it’s possible to create fraudulent cash requests and steal primary keys.
 To use pool safely it is necessary to use the triple signature and to check all the cash requests (The safest route is a source code installation and accepting a cash request, which is based on the local database)
 
 
