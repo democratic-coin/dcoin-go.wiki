@@ -1,4 +1,4 @@
-After installing [https://github.com/c-darwin/dcoin source], a local database, which is filled with the data received from the [[block|unit blocks ]], which are taken from [[Block chain | block chain]] . This article describes all the tables used.
+After installing Dcoin, a local database, which is filled with the data received from the [[block|unit blocks ]], which are taken from [[Block chain | block chain]] . This article describes all the tables used.
 
 == abuses ==
 Abuzy on [[Miner | miners]] <br>
