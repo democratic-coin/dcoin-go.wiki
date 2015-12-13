@@ -75,7 +75,7 @@ It is possible to regain access to the transactions listed above as well as the 
 That being said, if, for example, you have a promised amount of $1’000 and you missed a request for $200, you’ll have to satisfy a request for the entire $1’000 in order to regain the miner’s status. Of course, you can ask a friend to send you a request for $1’000 to avoid waiting for too long, but in order to do so he’ll have to buy 1’000 DUSD somewhere.
 
 ==Is it allowed to transfer from one pool to another?==
-Yes, it is. There’s no affinity to [[pool|pools]], and in order to change pools, you just need to transfer your public key to a new pool, and use a [[private key]] for authorization. You can also [[setup|install the source]] and not depend on pools.
+Yes, it is. There’s no affinity to [[pool|pools]], and in order to change pools, you just need to transfer your public key to a new pool, and use a [[private key]] for authorization. You can also install Dcoin and not depend on pools.
 
 ==Can an anonimous user exchange DC for cash from a miner?==
 No, this function is only available for [[miner|miners]]. Such limitation is required for protection from money laundering.
