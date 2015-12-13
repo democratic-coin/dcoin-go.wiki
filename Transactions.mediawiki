@@ -323,7 +323,7 @@ Over 50% of miners have chosen a new administrator
 *admin_user_id
 
 == admin_change_primary_key ==
-At the end of 30 days after [[Restoration_access|the request for the restoration of lost key]], the administrator can change the key of the user
+At the end of 30 days after [[Restoration-access|the request for the restoration of lost key]], the administrator can change the key of the user
 *for_user_id
 *public_key
 
