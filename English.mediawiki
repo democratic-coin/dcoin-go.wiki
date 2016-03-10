@@ -46,4 +46,6 @@
 * [[High Security Mode]]
 |}
 
-[[http://s12.postimg.org/5oribt15p/info_01.png]]
+[![screenshot][2]][1]
+ [1]: http://s12.postimg.org/5oribt15p/info_01.png
+ [2]: http://s12.postimg.org/5oribt15p/info_01.png
