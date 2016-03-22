@@ -42,3 +42,18 @@
 
 Все обращения к серверу и их результаты записываются в лог файл *email.log*. Кроме этого сервер имеет свою базу данных. В таблицу **log** в БД записываются все успешные отправления email. Если сервис *sendpulse* не смог отправить письмо, то данный email адрес сохраняется в таблице **stoplist** и дальнейшие попытки отправить на него письма будут игнорироваться.
 
+Вот список доступных команд
+* **ECMD_NEW** - вызывается при указании пользователем email для уведомлений. Отправляет тестовое сообщение.
+* **ECMD_TEST** - отправляет тестовое сообщение
+* **ECMD_ADMINMSG** - отправляет сообщение от администратора
+* **ECMD_CASHREQ** - уведомление incoming_cash_requests
+* **ECMD_CHANGESTAT** -   // Уведомление change_in_status
+	ECMD_DCCAME      // Уведомление dc_came_from
+	ECMD_DCSENT      // Уведомление dc_sent
+	ECMD_UPDPRIMARY  // Уведомление update_primary_key
+	ECMD_UPDEMAIL  // Уведомление update_email
+	ECMD_UPDSMS    // Уведомление update_sms_request
+	ECMD_VOTERES   // Уведомление voting_results
+	ECMD_VOTETIME  // Уведомление voting_time
+	ECMD_NEWVER    // Уведомление new_version
+	ECMD_NODETIME  // Уведомление node_time
