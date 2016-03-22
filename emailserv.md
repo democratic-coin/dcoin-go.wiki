@@ -47,13 +47,14 @@
 * **ECMD_TEST** - отправляет тестовое сообщение
 * **ECMD_ADMINMSG** - отправляет сообщение от администратора
 * **ECMD_CASHREQ** - уведомление incoming_cash_requests
-* **ECMD_CHANGESTAT** -   // Уведомление change_in_status
-	ECMD_DCCAME      // Уведомление dc_came_from
-	ECMD_DCSENT      // Уведомление dc_sent
-	ECMD_UPDPRIMARY  // Уведомление update_primary_key
-	ECMD_UPDEMAIL  // Уведомление update_email
-	ECMD_UPDSMS    // Уведомление update_sms_request
-	ECMD_VOTERES   // Уведомление voting_results
-	ECMD_VOTETIME  // Уведомление voting_time
-	ECMD_NEWVER    // Уведомление new_version
-	ECMD_NODETIME  // Уведомление node_time
+* **ECMD_CHANGESTAT** - уведомление change_in_status
+* **ECMD_DCCAME** - уведомление dc_came_from
+* **ECMD_DCSENT** - уведомление dc_sent
+* **ECMD_UPDPRIMARY** - уведомление update_primary_key
+* **ECMD_UPDEMAIL** - уведомление update_email
+* **ECMD_UPDSMS** - уведомление update_sms_request
+* **ECMD_VOTERES** - уведомление voting_results
+* **ECMD_VOTETIME** - уведомление voting_time
+* **ECMD_NEWVER** - уведомление new_version
+* **ECMD_NODETIME** - уведомление node_time
+
