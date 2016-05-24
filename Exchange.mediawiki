@@ -2,7 +2,7 @@
 |-
 ! Address !! Trading
 |-
-| [http://e.dcoin.club e.dcoin.club] || DUSD / USD, DWOC / USD
+| [http://e.dcoin.club e.dcoin.club] || DUSD/USD, DUSD/BTC, DWOC/USD
 |}
 If you want to add Dcoin trading to your exchange, you shall take into account the possibility of [[Reduction-of-coins|the coin value decrease transaction]] for any Dcoin-currency. When such transaction occurs, you shall stop trading and decrease balances and all orders under such currency. Please send any questions to darwin@dcoin.club.
 
