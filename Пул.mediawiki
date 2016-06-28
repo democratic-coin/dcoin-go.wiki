@@ -7,6 +7,8 @@ Dcoin никогда не столкнется с проблемой центр�
 ! Адрес !! Стоимость 
 |-
 | [http://pool.dcoin.club pool.dcoin.club] || Бесплатно
+|-
+| [http://pool2.dcoin.club pool2.dcoin.club] || Бесплатно
 |}
 
 ==Как поднять пул==
